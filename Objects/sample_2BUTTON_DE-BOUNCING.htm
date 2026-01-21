@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\Objects\sample_2BUTTON_DE-BOUNCING.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\sample_2BUTTON_DE-BOUNCING.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6240002: Last Updated: Wed Jan 21 15:53:41 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6240002: Last Updated: Wed Jan 21 17:39:21 2026
 <BR><P>
 <H3>Maximum Stack Usage =        352 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -485,10 +485,11 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[56]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_SetPoint
 </UL>
-<BR>[Called By]<UL><LI><a href="#[5b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Check_Lines
+<BR>[Called By]<UL><LI><a href="#[5e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Apply_Malus
+<LI><a href="#[5b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Check_Lines
 </UL>
 
-<P><STRONG><a name="[5b]"></a>Check_Lines</STRONG> (Thumb, 650 bytes, Stack size 56 bytes, tetris.o(.text))
+<P><STRONG><a name="[5b]"></a>Check_Lines</STRONG> (Thumb, 704 bytes, Stack size 56 bytes, tetris.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 216 + Unknown Stack Size
 <LI>Call Chain = Check_Lines &rArr; Apply_Malus &rArr; __2sprintf &rArr; _printf_char_common &rArr; __printf
 </UL>
@@ -506,13 +507,16 @@ Global Symbols
 <BR><BR>[Calls]<UL><LI><a href="#[5d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rand
 </UL>
 
-<P><STRONG><a name="[5e]"></a>Apply_Malus</STRONG> (Thumb, 286 bytes, Stack size 40 bytes, tetris.o(.text))
+<P><STRONG><a name="[5e]"></a>Apply_Malus</STRONG> (Thumb, 310 bytes, Stack size 40 bytes, tetris.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 160 + Unknown Stack Size
 <LI>Call Chain = Apply_Malus &rArr; __2sprintf &rArr; _printf_char_common &rArr; __printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[5d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rand
 <LI><a href="#[59]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2sprintf
+<LI><a href="#[5c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Play_Sound_Effect
+<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Refresh_Grid
 <LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GUI_Text
+<LI><a href="#[47]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LCD_Clear
 </UL>
 <BR>[Called By]<UL><LI><a href="#[5b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Check_Lines
 </UL>
@@ -603,7 +607,8 @@ Global Symbols
 <LI><a href="#[4c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;enable_timer
 <LI><a href="#[4b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;init_timer
 </UL>
-<BR>[Called By]<UL><LI><a href="#[5b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Check_Lines
+<BR>[Called By]<UL><LI><a href="#[5e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Apply_Malus
+<LI><a href="#[5b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Check_Lines
 <LI><a href="#[54]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Instant_Fall
 <LI><a href="#[53]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Piece_Shift
 <LI><a href="#[51]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Generate_Block
@@ -700,7 +705,8 @@ Global Symbols
 <P><STRONG><a name="[47]"></a>LCD_Clear</STRONG> (Thumb, 292 bytes, Stack size 28 bytes, glcd.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 28<LI>Call Chain = LCD_Clear
 </UL>
-<BR>[Called By]<UL><LI><a href="#[4d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Game_Setup
+<BR>[Called By]<UL><LI><a href="#[5e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Apply_Malus
+<LI><a href="#[4d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Game_Setup
 <LI><a href="#[3d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
