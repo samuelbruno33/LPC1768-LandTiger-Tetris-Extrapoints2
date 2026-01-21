@@ -423,46 +423,6 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>led</GroupName>
-          <Files>
-            <File>
-              <FileName>funct_led.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\led\funct_led.c</FilePath>
-            </File>
-            <File>
-              <FileName>lib_led.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\led\lib_led.c</FilePath>
-            </File>
-            <File>
-              <FileName>led.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\led\led.h</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>button_EINT</GroupName>
-          <Files>
-            <File>
-              <FileName>button.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\button_EXINT\button.h</FilePath>
-            </File>
-            <File>
-              <FileName>IRQ_button.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\button_EXINT\IRQ_button.c</FilePath>
-            </File>
-            <File>
-              <FileName>lib_button.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\button_EXINT\lib_button.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
           <GroupName>RIT</GroupName>
           <Files>
             <File>
@@ -479,6 +439,26 @@
               <FileName>RIT.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\RIT\RIT.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>adc</GroupName>
+          <Files>
+            <File>
+              <FileName>adc.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\adc\adc.h</FilePath>
+            </File>
+            <File>
+              <FileName>IRQ_adc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\adc\IRQ_adc.c</FilePath>
+            </File>
+            <File>
+              <FileName>lib_adc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\adc\lib_adc.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -514,6 +494,46 @@
               <FileName>joystick.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\joystick\joystick.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>button_EINT</GroupName>
+          <Files>
+            <File>
+              <FileName>button.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\button_EXINT\button.h</FilePath>
+            </File>
+            <File>
+              <FileName>IRQ_button.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\button_EXINT\IRQ_button.c</FilePath>
+            </File>
+            <File>
+              <FileName>lib_button.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\button_EXINT\lib_button.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>led</GroupName>
+          <Files>
+            <File>
+              <FileName>funct_led.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\led\funct_led.c</FilePath>
+            </File>
+            <File>
+              <FileName>lib_led.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\led\lib_led.c</FilePath>
+            </File>
+            <File>
+              <FileName>led.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\led\led.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -986,46 +1006,6 @@
           </Files>
         </Group>
         <Group>
-          <GroupName>led</GroupName>
-          <Files>
-            <File>
-              <FileName>funct_led.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\led\funct_led.c</FilePath>
-            </File>
-            <File>
-              <FileName>lib_led.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\led\lib_led.c</FilePath>
-            </File>
-            <File>
-              <FileName>led.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\led\led.h</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
-          <GroupName>button_EINT</GroupName>
-          <Files>
-            <File>
-              <FileName>button.h</FileName>
-              <FileType>5</FileType>
-              <FilePath>.\Source\button_EXINT\button.h</FilePath>
-            </File>
-            <File>
-              <FileName>IRQ_button.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\button_EXINT\IRQ_button.c</FilePath>
-            </File>
-            <File>
-              <FileName>lib_button.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\Source\button_EXINT\lib_button.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
           <GroupName>RIT</GroupName>
           <Files>
             <File>
@@ -1042,6 +1022,26 @@
               <FileName>RIT.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\RIT\RIT.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>adc</GroupName>
+          <Files>
+            <File>
+              <FileName>adc.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\adc\adc.h</FilePath>
+            </File>
+            <File>
+              <FileName>IRQ_adc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\adc\IRQ_adc.c</FilePath>
+            </File>
+            <File>
+              <FileName>lib_adc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\adc\lib_adc.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -1077,6 +1077,46 @@
               <FileName>joystick.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\Source\joystick\joystick.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>button_EINT</GroupName>
+          <Files>
+            <File>
+              <FileName>button.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\button_EXINT\button.h</FilePath>
+            </File>
+            <File>
+              <FileName>IRQ_button.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\button_EXINT\IRQ_button.c</FilePath>
+            </File>
+            <File>
+              <FileName>lib_button.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\button_EXINT\lib_button.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>led</GroupName>
+          <Files>
+            <File>
+              <FileName>funct_led.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\led\funct_led.c</FilePath>
+            </File>
+            <File>
+              <FileName>lib_led.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\Source\led\lib_led.c</FilePath>
+            </File>
+            <File>
+              <FileName>led.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\Source\led\led.h</FilePath>
             </File>
           </Files>
         </Group>

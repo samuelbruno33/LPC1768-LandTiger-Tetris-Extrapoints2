@@ -13,13 +13,23 @@
 #define STATUS_RUN  1
 #define STATUS_END  2
 
+#define ID_HALF_CLEAR 8
+#define ID_SLOW_DOWN  9
+
 extern volatile int system_status;
 extern volatile int current_points;
 extern volatile int record_score;
+
+extern volatile int slow_down_timer;
 
 void Game_Setup(void);
 void Generate_Block(void);
 void Piece_Shift(int delta_x, int delta_y, int delta_rot);
 void Instant_Fall(void);
+
+void Spawn_Powerup(void);
+void Apply_Malus(void);
+void Activate_Half_Clear(void);
+void Activate_Slow_Down(void);
 
 #endif

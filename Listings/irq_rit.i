@@ -1792,16 +1792,175 @@ extern void reset_RIT( void );
 extern void RIT_IRQHandler (void);
 # 3 "Source/RIT/IRQ_RIT.c" 2
 # 1 "./Source\\tetris.h" 1
-# 16 "./Source\\tetris.h"
+# 19 "./Source\\tetris.h"
 extern volatile int system_status;
 extern volatile int current_points;
 extern volatile int record_score;
+
+extern volatile int slow_down_timer;
 
 void Game_Setup(void);
 void Generate_Block(void);
 void Piece_Shift(int delta_x, int delta_y, int delta_rot);
 void Instant_Fall(void);
+
+void Spawn_Powerup(void);
+void Apply_Malus(void);
+void Activate_Half_Clear(void);
+void Activate_Slow_Down(void);
 # 4 "Source/RIT/IRQ_RIT.c" 2
+# 1 "./Source\\adc/adc.h" 1
+# 1 "C:\\Users\\SamuelBruno\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 1 3
+# 51 "C:\\Users\\SamuelBruno\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
+    typedef unsigned int size_t;
+
+
+
+
+
+
+extern __attribute__((__nothrow__)) void *memcpy(void * __restrict ,
+                    const void * __restrict , size_t ) __attribute__((__nonnull__(1,2)));
+
+
+
+
+
+
+extern __attribute__((__nothrow__)) void *memmove(void * ,
+                    const void * , size_t ) __attribute__((__nonnull__(1,2)));
+# 77 "C:\\Users\\SamuelBruno\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
+extern __attribute__((__nothrow__)) char *strcpy(char * __restrict , const char * __restrict ) __attribute__((__nonnull__(1,2)));
+
+
+
+
+
+
+extern __attribute__((__nothrow__)) char *strncpy(char * __restrict , const char * __restrict , size_t ) __attribute__((__nonnull__(1,2)));
+# 93 "C:\\Users\\SamuelBruno\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
+extern __attribute__((__nothrow__)) char *strcat(char * __restrict , const char * __restrict ) __attribute__((__nonnull__(1,2)));
+
+
+
+
+
+
+extern __attribute__((__nothrow__)) char *strncat(char * __restrict , const char * __restrict , size_t ) __attribute__((__nonnull__(1,2)));
+# 117 "C:\\Users\\SamuelBruno\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
+extern __attribute__((__nothrow__)) int memcmp(const void * , const void * , size_t ) __attribute__((__nonnull__(1,2)));
+
+
+
+
+
+
+
+extern __attribute__((__nothrow__)) int strcmp(const char * , const char * ) __attribute__((__nonnull__(1,2)));
+
+
+
+
+
+
+extern __attribute__((__nothrow__)) int strncmp(const char * , const char * , size_t ) __attribute__((__nonnull__(1,2)));
+# 141 "C:\\Users\\SamuelBruno\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
+extern __attribute__((__nothrow__)) int strcasecmp(const char * , const char * ) __attribute__((__nonnull__(1,2)));
+
+
+
+
+
+
+
+extern __attribute__((__nothrow__)) int strncasecmp(const char * , const char * , size_t ) __attribute__((__nonnull__(1,2)));
+# 158 "C:\\Users\\SamuelBruno\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
+extern __attribute__((__nothrow__)) int strcoll(const char * , const char * ) __attribute__((__nonnull__(1,2)));
+# 169 "C:\\Users\\SamuelBruno\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
+extern __attribute__((__nothrow__)) size_t strxfrm(char * __restrict , const char * __restrict , size_t ) __attribute__((__nonnull__(2)));
+# 193 "C:\\Users\\SamuelBruno\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
+extern __attribute__((__nothrow__)) void *memchr(const void * , int , size_t ) __attribute__((__nonnull__(1)));
+# 209 "C:\\Users\\SamuelBruno\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
+extern __attribute__((__nothrow__)) char *strchr(const char * , int ) __attribute__((__nonnull__(1)));
+# 218 "C:\\Users\\SamuelBruno\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
+extern __attribute__((__nothrow__)) size_t strcspn(const char * , const char * ) __attribute__((__nonnull__(1,2)));
+# 232 "C:\\Users\\SamuelBruno\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
+extern __attribute__((__nothrow__)) char *strpbrk(const char * , const char * ) __attribute__((__nonnull__(1,2)));
+# 247 "C:\\Users\\SamuelBruno\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
+extern __attribute__((__nothrow__)) char *strrchr(const char * , int ) __attribute__((__nonnull__(1)));
+# 257 "C:\\Users\\SamuelBruno\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
+extern __attribute__((__nothrow__)) size_t strspn(const char * , const char * ) __attribute__((__nonnull__(1,2)));
+# 270 "C:\\Users\\SamuelBruno\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
+extern __attribute__((__nothrow__)) char *strstr(const char * , const char * ) __attribute__((__nonnull__(1,2)));
+# 280 "C:\\Users\\SamuelBruno\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
+extern __attribute__((__nothrow__)) char *strtok(char * __restrict , const char * __restrict ) __attribute__((__nonnull__(2)));
+extern __attribute__((__nothrow__)) char *_strtok_r(char * , const char * , char ** ) __attribute__((__nonnull__(2,3)));
+# 321 "C:\\Users\\SamuelBruno\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
+extern __attribute__((__nothrow__)) void *memset(void * , int , size_t ) __attribute__((__nonnull__(1)));
+
+
+
+
+
+extern __attribute__((__nothrow__)) char *strerror(int );
+
+
+
+
+
+
+
+extern __attribute__((__nothrow__)) size_t strlen(const char * ) __attribute__((__nonnull__(1)));
+
+
+
+
+
+extern __attribute__((__nothrow__)) size_t strnlen(const char * , size_t ) __attribute__((__nonnull__(1)));
+
+
+
+
+
+
+
+extern __attribute__((__nothrow__)) size_t strlcpy(char * , const char * , size_t ) __attribute__((__nonnull__(1,2)));
+# 369 "C:\\Users\\SamuelBruno\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
+extern __attribute__((__nothrow__)) size_t strlcat(char * , const char * , size_t ) __attribute__((__nonnull__(1,2)));
+# 395 "C:\\Users\\SamuelBruno\\AppData\\Local\\Keil_v5\\ARM\\ARMCLANG\\bin\\..\\include\\string.h" 3
+extern __attribute__((__nothrow__)) void _membitcpybl(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
+extern __attribute__((__nothrow__)) void _membitcpybb(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
+extern __attribute__((__nothrow__)) void _membitcpyhl(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
+extern __attribute__((__nothrow__)) void _membitcpyhb(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
+extern __attribute__((__nothrow__)) void _membitcpywl(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
+extern __attribute__((__nothrow__)) void _membitcpywb(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
+extern __attribute__((__nothrow__)) void _membitmovebl(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
+extern __attribute__((__nothrow__)) void _membitmovebb(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
+extern __attribute__((__nothrow__)) void _membitmovehl(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
+extern __attribute__((__nothrow__)) void _membitmovehb(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
+extern __attribute__((__nothrow__)) void _membitmovewl(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
+extern __attribute__((__nothrow__)) void _membitmovewb(void * , const void * , int , int , size_t ) __attribute__((__nonnull__(1,2)));
+# 2 "./Source\\adc/adc.h" 2
+
+
+void ADC_init (void);
+void ADC_start_conversion (void);
+
+
+void ADC_IRQHandler(void);
+
+extern volatile unsigned short AD_current;
+# 5 "Source/RIT/IRQ_RIT.c" 2
+# 1 "./Source/timer\\timer.h" 1
+# 14 "./Source/timer\\timer.h"
+extern uint32_t init_timer( uint8_t timer_num, uint32_t timerInterval );
+extern void enable_timer( uint8_t timer_num );
+extern void disable_timer( uint8_t timer_num );
+extern void reset_timer( uint8_t timer_num );
+
+extern void TIMER0_IRQHandler (void);
+extern void TIMER1_IRQHandler (void);
+# 6 "Source/RIT/IRQ_RIT.c" 2
 
 // Flags to use for the main
 volatile int req_start = 0;
@@ -1811,6 +1970,33 @@ volatile int req_move_right = 0;
 volatile int req_rotate = 0;
 volatile int req_hard_drop = 0;
 volatile int req_gravity_step = 0;
+
+// Music data
+volatile int sfx_duration = 0;
+int note_idx = 0;
+int note_time = 0;
+const int bg_music[] = {
+    843, 8, 1125, 4, 1062, 4, 946, 8, 1062, 4, 1125, 4,
+    1263, 8, 1263, 4, 1062, 4, 843, 8, 946, 4, 1062, 4,
+    1125, 6, 1062, 2, 946, 8, 843, 8,
+    1062, 8, 1263, 8, 1263, 8, 0, 4
+};
+const int music_len = 38;
+
+void Play_Note(int freq) {
+    if(freq > 0) {
+        reset_timer(0);
+        init_timer(0, freq);
+        enable_timer(0);
+    } else {
+        disable_timer(0);
+    }
+}
+
+void Play_Sound_Effect(int freq, int duration) {
+    sfx_duration = duration;
+    Play_Note(freq);
+}
 
 void RIT_IRQHandler (void)
 {
@@ -1824,7 +2010,36 @@ void RIT_IRQHandler (void)
     static int joystick_up = 0;
 
     static int gravity_tick = 0;
-    int speed_limit = 20;
+    //int speed_limit = 20;
+
+  static int adc_div = 0;
+
+  adc_div++;
+    if(adc_div >= 10) {
+        ADC_start_conversion();
+        adc_div = 0;
+    }
+
+  // Audio logic
+    if(system_status == 1) {
+        if(sfx_duration > 0) {
+            sfx_duration--;
+        } else {
+            // Background music
+            if(note_time <= 0) {
+                int f = bg_music[note_idx * 2];
+                int d = bg_music[note_idx * 2 + 1];
+                Play_Note(f);
+                note_time = d;
+                note_idx++;
+                if(note_idx >= (music_len/2)) note_idx = 0;
+            } else {
+                note_time--;
+            }
+        }
+    } else {
+        disable_timer(0); // Mute if paused
+    }
 
     // Button KEY1
     if((((LPC_GPIO_TypeDef *) ((0x2009C000UL) + 0x00040) )->FIOPIN & (1<<11)) == 0){
@@ -1854,12 +2069,23 @@ void RIT_IRQHandler (void)
 
     // Joystick
     if(system_status == 1) {
+        // 0V=20 ticks, 3.3V=4 ticks
+        int speed_limit = 20 - (AD_current * 16 / 4095);
 
-        // Press down
+        if(speed_limit < 4)
+     speed_limit = 4;
+
+    // Slow down effect
+    if(slow_down_timer > 0) {
+            slow_down_timer--;
+            if(speed_limit < 20)
+       speed_limit = 20;
+        }
+
+        // Pressing down now causes double speed
         if((((LPC_GPIO_TypeDef *) ((0x2009C000UL) + 0x00020) )->FIOPIN & (1<<26)) == 0) {
-            speed_limit = 10;
-        } else {
-            speed_limit = 20;
+            speed_limit = speed_limit / 2;
+            if(speed_limit < 1) speed_limit = 1;
         }
 
         // Gravity timer

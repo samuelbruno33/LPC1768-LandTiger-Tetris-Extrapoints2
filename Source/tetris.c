@@ -2,7 +2,7 @@
 #include "GLCD.h"
 #include <stdio.h>
 #include <stdlib.h>
-
+#include "timer.h"
 
 volatile uint8_t grid_dim[GRID_H][GRID_W];
 volatile int active_id = 0;
@@ -13,6 +13,10 @@ volatile int current_points = 0;
 volatile int record_score = 0;
 volatile int removed_lines = 0;
 volatile int system_status = STATUS_END; // Default state
+
+// Variables for powerup
+volatile int slow_down_timer = 0; 
+int lines_accumulator = 0; // Tracks lines for spawning stuff
 
 const uint16_t BlockColors[7] = {Cyan, Blue, Red, Yellow, Green, Magenta, Red}; 
 
@@ -32,6 +36,8 @@ const uint8_t ShapeBlock[7][4][4][4] = {
     // Z Shape
     {{{1,1,0,0}, {0,1,1,0}, {0,0,0,0}, {0,0,0,0}}, {{0,0,1,0}, {0,1,1,0}, {0,1,0,0}, {0,0,0,0}}, {{0,0,0,0}, {1,1,0,0}, {0,1,1,0}, {0,0,0,0}}, {{0,1,0,0}, {1,1,0,0}, {1,0,0,0}, {0,0,0,0}}}
 };
+
+extern void Play_Sound_Effect(int freq, int duration);
 
 void Paint_Pixel_Block(int r, int c, uint16_t color_val) {
     int i, j;
@@ -88,6 +94,9 @@ void Refresh_Grid(void) {
 void Check_Lines(void) {
     int i, j, k;
     int count = 0;
+	
+		int trigger_half = 0;
+    int trigger_slow = 0;
     
     for(i = GRID_H - 1; i >= 0; i--) {
         int is_full = 1;
@@ -98,6 +107,14 @@ void Check_Lines(void) {
 						}
         }
         if(is_full) {
+						// Check for powerups inside the line
+            for(j=0; j<GRID_W; j++) {
+                if(grid_dim[i][j] == ID_HALF_CLEAR) 
+									trigger_half = 1;
+                if(grid_dim[i][j] == ID_SLOW_DOWN) 
+									trigger_slow = 1;
+            }
+						
             count++;
             for(k = i; k > 0; k--) {
                 for(j = 0; j < GRID_W; j++) {
@@ -112,14 +129,122 @@ void Check_Lines(void) {
     }
     
     if (count > 0) {
+        int old_total = removed_lines;
         removed_lines += count;
+        
+        if(count >= 4) {
+            current_points += 200; // Bonus
+            Play_Sound_Effect(843, 10); // Note E5
+        } else {
+            Play_Sound_Effect(1263, 5); // Note A4
+        }
+        
         current_points += (100 * count);
-			
-        if(count == 4) 
-					current_points += 200; // Bonus
+        
+        // Powerups every 5 lines
+        if((old_total / 5) < (removed_lines / 5)) {
+            Spawn_Powerup();
+        }
+        
+        // Malus every 10 lines
+        if((old_total / 10) < (removed_lines / 10)) {
+            Apply_Malus();
+        }
+        
+        if(trigger_half) 
+					Activate_Half_Clear();
 				
+        if(trigger_slow) 
+					Activate_Slow_Down();
+
         Refresh_Grid(); 
         Refresh_UI();
+    }
+}
+
+void Activate_Half_Clear(void) {
+    int i, j;
+	
+    for(i = GRID_H - 1; i >= 10; i--) {
+         for(j=0; j<GRID_W; j++) {
+             // Shift from 10 lines above
+             grid_dim[i][j] = grid_dim[i-10][j];
+         }
+    }
+    // Clear the top
+    for(i=0; i<10; i++) {
+        for(j=0; j<GRID_W; j++) grid_dim[i][j] = 0;
+    }
+    current_points += 500; // Bonus points
+}
+
+void Activate_Slow_Down(void) {
+	// 15 seconds: 300 ticks * 50ms
+    slow_down_timer = 300;
+}
+
+void Spawn_Powerup(void) {
+    int i, j;
+    int candidates = 0;
+    
+    for(i=0; i<GRID_H; i++) {
+        for(j=0; j<GRID_W; j++) {
+            if(grid_dim[i][j] >= 1 && grid_dim[i][j] <= 7) {
+                candidates++;
+            }
+        }
+    }
+    
+    if(candidates == 0) 
+			return;
+    
+    int target = rand() % candidates;
+    int current = 0;
+    
+    for(i=0; i<GRID_H; i++) {
+        for(j=0; j<GRID_W; j++) {
+            if(grid_dim[i][j] >= 1 && grid_dim[i][j] <= 7) {
+                if(current == target) {
+                    if(rand()%2 == 0) grid_dim[i][j] = ID_HALF_CLEAR; 
+                    else grid_dim[i][j] = ID_SLOW_DOWN;
+                    return;
+                }
+                current++;
+            }
+        }
+    }
+}
+
+void Apply_Malus(void) {
+    int i, j;
+ 
+    for(j=0; j<GRID_W; j++) {
+        if(grid_dim[0][j] != 0) {
+            system_status = STATUS_END;
+            Refresh_UI();
+            GUI_Text(140, 120, (uint8_t *)"GAME OVER", Red, Black);
+            return;
+        }
+    }
+    
+    // Shift up
+    for(i=0; i<GRID_H-1; i++) {
+        for(j=0; j<GRID_W; j++) {
+            grid_dim[i][j] = grid_dim[i+1][j];
+        }
+    }
+    
+    // Malus line at bottom
+    for(j=0; j<GRID_W; j++) 
+			grid_dim[GRID_H-1][j] = 0;
+    
+    int placed = 0;
+    while(placed < 7) {
+        int idx = rand() % GRID_W;
+        if(grid_dim[GRID_H-1][idx] == 0) {
+            grid_dim[GRID_H-1][idx] = 3;
+            placed++;
+        }
     }
 }
 
@@ -164,6 +289,7 @@ void Generate_Block(void) {
 					record_score = current_points;
         Refresh_UI();
         GUI_Text(140, 120, (uint8_t *)"GAME OVER", Red, Black);
+				Play_Sound_Effect(0, 0);
     } else {
         Render_Shape(pos_x, pos_y, active_id, active_rot, BlockColors[active_id]);
     }
@@ -186,7 +312,7 @@ void Secure_Piece(void) {
     Generate_Block();
 }
 
-void Piece_Shift(int dx, int dy, int drot) {
+void Piece_Shift(int dx, int dy, int drot) {  
     int nx = pos_x + dx;
     int ny = pos_y + dy;
     int nrot = (active_rot + drot) % 4;
@@ -205,6 +331,9 @@ void Piece_Shift(int dx, int dy, int drot) {
         pos_y = ny;
         active_rot = nrot;
         Render_Shape(pos_x, pos_y, active_id, active_rot, BlockColors[active_id]); // Draw new
+			
+				if(dx != 0) 
+					Play_Sound_Effect(2120, 1);
     }
 }
 
@@ -215,6 +344,8 @@ void Instant_Fall(void) {
     }
     Render_Shape(pos_x, pos_y, active_id, active_rot, BlockColors[active_id]);
     Secure_Piece();
+		
+		Play_Sound_Effect(1062, 2);
 }
 
 void Game_Setup(void) {
@@ -222,6 +353,8 @@ void Game_Setup(void) {
     for(i = 0; i < GRID_H; i++) for(j = 0; j < GRID_W; j++) grid_dim[i][j] = 0;
     current_points = 0;
     removed_lines = 0;
+	
+		lines_accumulator = 0;
     
     LCD_Clear(Black);
     LCD_DrawLine(4, 0, 4, 240, White);

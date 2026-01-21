@@ -5,6 +5,8 @@
 #include "joystick/joystick.h"
 #include "RIT/RIT.h"
 #include "tetris.h"
+#include "adc/adc.h"    
+#include "timer/timer.h" 
 
 // External flags that are in IRQ_RIT
 extern volatile int req_start;
@@ -23,6 +25,8 @@ int main (void) {
     LCD_Clear(Black);
     
     joystick_init();
+	
+		ADC_init();
     
     LPC_GPIO2->FIODIR &= ~(1 << 11);
     LPC_GPIO2->FIODIR &= ~(1 << 12);
@@ -32,16 +36,20 @@ int main (void) {
     
     LPC_SC->PCON |= 0x1;
     LPC_SC->PCON &= ~(0x2);
-		LPC_TIM0->TCR = 1;
+		
+		init_timer(0, 0);
+    enable_timer(1);
     
     Game_Setup();
     enable_RIT();
+		
+		ADC_start_conversion();
 
     while (1) {
         // Start game 
         if (req_start) {
             req_start = 0;
-            srand(LPC_TIM0->TC); 
+            srand(LPC_TIM1->TC); // Now it uses TIM1 for seed cause TIM0 is for audio
             Game_Setup(); 
             Generate_Block();  
             system_status = STATUS_RUN;
