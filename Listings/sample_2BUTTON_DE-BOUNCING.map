@@ -48,16 +48,15 @@ Section Cross References
     tetris.o(.text) refers to tetris.o(.bss.record_score) for record_score
     tetris.o(.text) refers to tetris.o(.bss.grid_dim) for grid_dim
     tetris.o(.text) refers to tetris.o(.rodata.BlockColors) for BlockColors
-    tetris.o(.text) refers to irq_rit.o(.text) for Play_Sound_Effect
-    tetris.o(.text) refers to tetris.o(.data.system_status) for system_status
-    tetris.o(.text) refers to rand.o(.emb_text) for rand
     tetris.o(.text) refers to tetris.o(.bss.slow_down_timer) for slow_down_timer
+    tetris.o(.text) refers to rand.o(.emb_text) for rand
+    tetris.o(.text) refers to tetris.o(.data.system_status) for system_status
+    tetris.o(.text) refers to irq_rit.o(.text) for Play_Sound_Effect
     tetris.o(.text) refers to tetris.o(.bss.active_id) for active_id
     tetris.o(.text) refers to tetris.o(.data.Generate_Block.upcoming) for Generate_Block.upcoming
     tetris.o(.text) refers to tetris.o(.bss.active_rot) for active_rot
     tetris.o(.text) refers to tetris.o(.data.pos_x) for pos_x
     tetris.o(.text) refers to tetris.o(.bss.pos_y) for pos_y
-    tetris.o(.text) refers to tetris.o(.bss.lines_accumulator) for lines_accumulator
     tetris.o(.ARM.exidx) refers (Special) to _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000) for _printf_percent
     tetris.o(.ARM.exidx) refers (Special) to _printf_d.o(.ARM.Collect$$_printf_percent$$00000009) for _printf_d
     tetris.o(.ARM.exidx) refers (Special) to _printf_dec.o(.text) for _printf_int_dec
@@ -89,9 +88,6 @@ Section Cross References
     tetris.o(.bss.slow_down_timer) refers (Special) to _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000) for _printf_percent
     tetris.o(.bss.slow_down_timer) refers (Special) to _printf_d.o(.ARM.Collect$$_printf_percent$$00000009) for _printf_d
     tetris.o(.bss.slow_down_timer) refers (Special) to _printf_dec.o(.text) for _printf_int_dec
-    tetris.o(.bss.lines_accumulator) refers (Special) to _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000) for _printf_percent
-    tetris.o(.bss.lines_accumulator) refers (Special) to _printf_d.o(.ARM.Collect$$_printf_percent$$00000009) for _printf_d
-    tetris.o(.bss.lines_accumulator) refers (Special) to _printf_dec.o(.text) for _printf_int_dec
     tetris.o(.rodata.BlockColors) refers (Special) to _printf_percent.o(.ARM.Collect$$_printf_percent$$00000000) for _printf_percent
     tetris.o(.rodata.BlockColors) refers (Special) to _printf_d.o(.ARM.Collect$$_printf_percent$$00000009) for _printf_d
     tetris.o(.rodata.BlockColors) refers (Special) to _printf_dec.o(.text) for _printf_int_dec
@@ -494,59 +490,59 @@ Image Symbol Table
     .ARM.__at_0x02FC                         0x000002fc   Section        4  startup_lpc17xx.o(.ARM.__at_0x02FC)
     [Anonymous Symbol]                       0x00000300   Section        0  sample.o(.text)
     [Anonymous Symbol]                       0x000004f8   Section        0  tetris.o(.text)
-    [Anonymous Symbol]                       0x000017f8   Section        0  system_lpc17xx.o(.text)
-    [Anonymous Symbol]                       0x00001948   Section        0  irq_rit.o(.text)
-    [Anonymous Symbol]                       0x00001bd8   Section        0  lib_adc.o(.text)
-    [Anonymous Symbol]                       0x00001c54   Section        0  lib_timer.o(.text)
-    [Anonymous Symbol]                       0x00001d18   Section        0  lib_joystick.o(.text)
-    [Anonymous Symbol]                       0x00001d6c   Section        0  irq_button.o(.text)
-    [Anonymous Symbol]                       0x00001e00   Section        0  funct_led.o(.text)
-    [Anonymous Symbol]                       0x00001e98   Section        0  asciilib.o(.text)
-    [Anonymous Symbol]                       0x00001ec4   Section        0  glcd.o(.text)
-    .text                                    0x000035e8   Section        0  noretval__2sprintf.o(.text)
-    .text                                    0x00003610   Section        0  __printf.o(.text)
-    .text                                    0x00003678   Section        0  _printf_dec.o(.text)
-    .text                                    0x000036f0   Section        0  rand.o(.text)
-    .text                                    0x0000372c   Section        0  _printf_intcommon.o(.text)
-    _printf_input_char                       0x000037e1   Thumb Code    10  _printf_char_common.o(.text)
-    .text                                    0x000037e0   Section        0  _printf_char_common.o(.text)
-    .text                                    0x00003810   Section        0  _sputc.o(.text)
-    .text                                    0x0000381a   Section       74  sys_stackheap_outer.o(.text)
-    .text                                    0x00003864   Section        0  exit.o(.text)
-    .text                                    0x00003878   Section        8  libspace.o(.text)
-    .text                                    0x00003880   Section        2  use_no_semi.o(.text)
-    .text                                    0x00003882   Section        0  indicate_semi.o(.text)
-    .text                                    0x00003884   Section        0  sys_exit.o(.text)
-    AsciiLib                                 0x00003890   Data        1520  asciilib.o(.rodata.AsciiLib)
-    [Anonymous Symbol]                       0x00003890   Section        0  asciilib.o(.rodata.AsciiLib)
-    .L.str                                   0x00004114   Data           7  sample.o(.rodata.str1.1)
-    [Anonymous Symbol]                       0x00004114   Section        0  sample.o(.rodata.str1.1)
-    .L.str.1                                 0x0000411b   Data          10  tetris.o(.rodata.str1.1)
-    [Anonymous Symbol]                       0x0000411b   Section        0  tetris.o(.rodata.str1.1)
-    .L.str                                   0x00004125   Data           3  tetris.o(.rodata.str1.1)
-    RIT_IRQHandler.button_key2               0x10000010   Data           4  irq_rit.o(.bss.RIT_IRQHandler.button_key2)
-    [Anonymous Symbol]                       0x10000010   Section        0  irq_rit.o(.bss.RIT_IRQHandler.button_key2)
-    RIT_IRQHandler.gravity_tick              0x10000014   Data           4  irq_rit.o(.bss.RIT_IRQHandler.gravity_tick)
-    [Anonymous Symbol]                       0x10000014   Section        0  irq_rit.o(.bss.RIT_IRQHandler.gravity_tick)
-    RIT_IRQHandler.joystick_right            0x10000018   Data           4  irq_rit.o(.bss.RIT_IRQHandler.joystick_right)
-    [Anonymous Symbol]                       0x10000018   Section        0  irq_rit.o(.bss.RIT_IRQHandler.joystick_right)
+    [Anonymous Symbol]                       0x00001798   Section        0  system_lpc17xx.o(.text)
+    [Anonymous Symbol]                       0x000018e8   Section        0  irq_rit.o(.text)
+    [Anonymous Symbol]                       0x00001b78   Section        0  lib_adc.o(.text)
+    [Anonymous Symbol]                       0x00001bf4   Section        0  lib_timer.o(.text)
+    [Anonymous Symbol]                       0x00001cb8   Section        0  lib_joystick.o(.text)
+    [Anonymous Symbol]                       0x00001d0c   Section        0  irq_button.o(.text)
+    [Anonymous Symbol]                       0x00001da0   Section        0  funct_led.o(.text)
+    [Anonymous Symbol]                       0x00001e38   Section        0  asciilib.o(.text)
+    [Anonymous Symbol]                       0x00001e64   Section        0  glcd.o(.text)
+    .text                                    0x00003588   Section        0  noretval__2sprintf.o(.text)
+    .text                                    0x000035b0   Section        0  __printf.o(.text)
+    .text                                    0x00003618   Section        0  _printf_dec.o(.text)
+    .text                                    0x00003690   Section        0  rand.o(.text)
+    .text                                    0x000036cc   Section        0  _printf_intcommon.o(.text)
+    _printf_input_char                       0x00003781   Thumb Code    10  _printf_char_common.o(.text)
+    .text                                    0x00003780   Section        0  _printf_char_common.o(.text)
+    .text                                    0x000037b0   Section        0  _sputc.o(.text)
+    .text                                    0x000037ba   Section       74  sys_stackheap_outer.o(.text)
+    .text                                    0x00003804   Section        0  exit.o(.text)
+    .text                                    0x00003818   Section        8  libspace.o(.text)
+    .text                                    0x00003820   Section        2  use_no_semi.o(.text)
+    .text                                    0x00003822   Section        0  indicate_semi.o(.text)
+    .text                                    0x00003824   Section        0  sys_exit.o(.text)
+    AsciiLib                                 0x00003830   Data        1520  asciilib.o(.rodata.AsciiLib)
+    [Anonymous Symbol]                       0x00003830   Section        0  asciilib.o(.rodata.AsciiLib)
+    .L.str                                   0x000040b4   Data           7  sample.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x000040b4   Section        0  sample.o(.rodata.str1.1)
+    .L.str.1                                 0x000040bb   Data          10  tetris.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x000040bb   Section        0  tetris.o(.rodata.str1.1)
+    .L.str                                   0x000040c5   Data           3  tetris.o(.rodata.str1.1)
+    Generate_Block.upcoming                  0x10000000   Data           4  tetris.o(.data.Generate_Block.upcoming)
+    [Anonymous Symbol]                       0x10000000   Section        0  tetris.o(.data.Generate_Block.upcoming)
+    RIT_IRQHandler.adc_div                   0x10000010   Data           4  irq_rit.o(.bss.RIT_IRQHandler.adc_div)
+    [Anonymous Symbol]                       0x10000010   Section        0  irq_rit.o(.bss.RIT_IRQHandler.adc_div)
+    RIT_IRQHandler.button_key1               0x10000014   Data           4  irq_rit.o(.bss.RIT_IRQHandler.button_key1)
+    [Anonymous Symbol]                       0x10000014   Section        0  irq_rit.o(.bss.RIT_IRQHandler.button_key1)
+    RIT_IRQHandler.joystick_left             0x10000018   Data           4  irq_rit.o(.bss.RIT_IRQHandler.joystick_left)
+    [Anonymous Symbol]                       0x10000018   Section        0  irq_rit.o(.bss.RIT_IRQHandler.joystick_left)
+    RIT_IRQHandler.joystick_up               0x1000001c   Data           4  irq_rit.o(.bss.RIT_IRQHandler.joystick_up)
+    [Anonymous Symbol]                       0x1000001c   Section        0  irq_rit.o(.bss.RIT_IRQHandler.joystick_up)
     Heap_Mem                                 0x10000048   Data           0  startup_lpc17xx.o(HEAP)
     Stack_Mem                                0x10000048   Data         512  startup_lpc17xx.o(STACK)
     HEAP                                     0x10000048   Section        0  startup_lpc17xx.o(HEAP)
     STACK                                    0x10000048   Section      512  startup_lpc17xx.o(STACK)
     __initial_sp                             0x10000248   Data           0  startup_lpc17xx.o(STACK)
-    Generate_Block.upcoming                  0x2007c000   Data           4  tetris.o(.data.Generate_Block.upcoming)
-    [Anonymous Symbol]                       0x2007c000   Section        0  tetris.o(.data.Generate_Block.upcoming)
-    .bss                                     0x2007c004   Section      228  rand.o(.bss)
-    .bss                                     0x2007c0e8   Section       96  libspace.o(.bss)
-    RIT_IRQHandler.adc_div                   0x2007c14c   Data           4  irq_rit.o(.bss.RIT_IRQHandler.adc_div)
-    [Anonymous Symbol]                       0x2007c14c   Section        0  irq_rit.o(.bss.RIT_IRQHandler.adc_div)
-    RIT_IRQHandler.button_key1               0x2007c150   Data           4  irq_rit.o(.bss.RIT_IRQHandler.button_key1)
-    [Anonymous Symbol]                       0x2007c150   Section        0  irq_rit.o(.bss.RIT_IRQHandler.button_key1)
-    RIT_IRQHandler.joystick_left             0x2007c154   Data           4  irq_rit.o(.bss.RIT_IRQHandler.joystick_left)
-    [Anonymous Symbol]                       0x2007c154   Section        0  irq_rit.o(.bss.RIT_IRQHandler.joystick_left)
-    RIT_IRQHandler.joystick_up               0x2007c158   Data           4  irq_rit.o(.bss.RIT_IRQHandler.joystick_up)
-    [Anonymous Symbol]                       0x2007c158   Section        0  irq_rit.o(.bss.RIT_IRQHandler.joystick_up)
+    .bss                                     0x2007c008   Section      228  rand.o(.bss)
+    .bss                                     0x2007c0ec   Section       96  libspace.o(.bss)
+    RIT_IRQHandler.button_key2               0x2007c150   Data           4  irq_rit.o(.bss.RIT_IRQHandler.button_key2)
+    [Anonymous Symbol]                       0x2007c150   Section        0  irq_rit.o(.bss.RIT_IRQHandler.button_key2)
+    RIT_IRQHandler.gravity_tick              0x2007c154   Data           4  irq_rit.o(.bss.RIT_IRQHandler.gravity_tick)
+    [Anonymous Symbol]                       0x2007c154   Section        0  irq_rit.o(.bss.RIT_IRQHandler.gravity_tick)
+    RIT_IRQHandler.joystick_right            0x2007c158   Data           4  irq_rit.o(.bss.RIT_IRQHandler.joystick_right)
+    [Anonymous Symbol]                       0x2007c158   Section        0  irq_rit.o(.bss.RIT_IRQHandler.joystick_right)
 
     Global Symbols
 
@@ -695,94 +691,93 @@ Image Symbol Table
     Paint_Pixel_Block                        0x000004f9   Thumb Code   118  tetris.o(.text)
     Render_Shape                             0x00000571   Thumb Code   224  tetris.o(.text)
     Refresh_UI                               0x00000651   Thumb Code   122  tetris.o(.text)
-    Refresh_Grid                             0x000006cd   Thumb Code   236  tetris.o(.text)
-    Check_Lines                              0x000007b9   Thumb Code   704  tetris.o(.text)
-    Spawn_Powerup                            0x00000a79   Thumb Code   148  tetris.o(.text)
-    Apply_Malus                              0x00000b0d   Thumb Code   310  tetris.o(.text)
-    Activate_Half_Clear                      0x00000c45   Thumb Code   100  tetris.o(.text)
-    Activate_Slow_Down                       0x00000ca9   Thumb Code    16  tetris.o(.text)
-    Validate_Pos                             0x00000cb9   Thumb Code   130  tetris.o(.text)
-    Generate_Block                           0x00000d3d   Thumb Code   634  tetris.o(.text)
-    Secure_Piece                             0x00000fb9   Thumb Code   288  tetris.o(.text)
-    Piece_Shift                              0x000010d9   Thumb Code   916  tetris.o(.text)
-    Instant_Fall                             0x0000146d   Thumb Code   598  tetris.o(.text)
-    Game_Setup                               0x000016c5   Thumb Code   276  tetris.o(.text)
-    SystemInit                               0x000017f9   Thumb Code   320  system_lpc17xx.o(.text)
-    Play_Note                                0x00001949   Thumb Code    38  irq_rit.o(.text)
-    Play_Sound_Effect                        0x00001971   Thumb Code    52  irq_rit.o(.text)
-    RIT_IRQHandler                           0x000019a5   Thumb Code   564  irq_rit.o(.text)
-    ADC_init                                 0x00001bd9   Thumb Code   104  lib_adc.o(.text)
-    ADC_start_conversion                     0x00001c41   Thumb Code    18  lib_adc.o(.text)
-    enable_timer                             0x00001c55   Thumb Code    32  lib_timer.o(.text)
-    disable_timer                            0x00001c75   Thumb Code    32  lib_timer.o(.text)
-    reset_timer                              0x00001c95   Thumb Code    34  lib_timer.o(.text)
-    init_timer                               0x00001cb9   Thumb Code    96  lib_timer.o(.text)
-    joystick_init                            0x00001d19   Thumb Code    82  lib_joystick.o(.text)
-    EINT0_IRQHandler                         0x00001d6d   Thumb Code    62  irq_button.o(.text)
-    EINT1_IRQHandler                         0x00001dad   Thumb Code    62  irq_button.o(.text)
-    EINT2_IRQHandler                         0x00001ded   Thumb Code    18  irq_button.o(.text)
-    LED_On                                   0x00001e01   Thumb Code    40  funct_led.o(.text)
-    LED_Off                                  0x00001e29   Thumb Code    42  funct_led.o(.text)
-    LED_Out                                  0x00001e55   Thumb Code    68  funct_led.o(.text)
-    GetASCIICode                             0x00001e99   Thumb Code    42  asciilib.o(.text)
-    LCD_Initialization                       0x00001ec5   Thumb Code  4466  glcd.o(.text)
-    LCD_Clear                                0x00003039   Thumb Code   292  glcd.o(.text)
-    LCD_GetPoint                             0x0000315d   Thumb Code   356  glcd.o(.text)
-    LCD_SetPoint                             0x000032c1   Thumb Code   322  glcd.o(.text)
-    LCD_DrawLine                             0x00003405   Thumb Code   224  glcd.o(.text)
-    PutChar                                  0x000034e5   Thumb Code   102  glcd.o(.text)
-    GUI_Text                                 0x0000354d   Thumb Code   156  glcd.o(.text)
-    __2sprintf                               0x000035e9   Thumb Code    34  noretval__2sprintf.o(.text)
-    __printf                                 0x00003611   Thumb Code   104  __printf.o(.text)
-    _printf_int_dec                          0x00003679   Thumb Code   104  _printf_dec.o(.text)
-    srand                                    0x000036f1   Thumb Code    42  rand.o(.text)
-    _rand_init                               0x0000371b   Thumb Code     4  rand.o(.text)
-    _printf_int_common                       0x0000372d   Thumb Code   178  _printf_intcommon.o(.text)
-    _printf_char_common                      0x000037eb   Thumb Code    32  _printf_char_common.o(.text)
-    _sputc                                   0x00003811   Thumb Code    10  _sputc.o(.text)
-    __user_setup_stackheap                   0x0000381b   Thumb Code    74  sys_stackheap_outer.o(.text)
-    exit                                     0x00003865   Thumb Code    18  exit.o(.text)
-    __user_libspace                          0x00003879   Thumb Code     8  libspace.o(.text)
-    __user_perproc_libspace                  0x00003879   Thumb Code     0  libspace.o(.text)
-    __user_perthread_libspace                0x00003879   Thumb Code     0  libspace.o(.text)
-    __I$use$semihosting                      0x00003881   Thumb Code     0  use_no_semi.o(.text)
-    __use_no_semihosting_swi                 0x00003881   Thumb Code     2  use_no_semi.o(.text)
-    __semihosting_library_function           0x00003883   Thumb Code     0  indicate_semi.o(.text)
-    _sys_exit                                0x00003885   Thumb Code     8  sys_exit.o(.text)
-    BlockColors                              0x00003e80   Data          20  tetris.o(.rodata.BlockColors)
-    ShapeBlock                               0x00003e94   Data         448  tetris.o(.rodata.ShapeBlock)
-    bg_music                                 0x00004054   Data         160  irq_rit.o(.rodata.bg_music)
-    led_mask                                 0x000040f4   Data          32  funct_led.o(.rodata.led_mask)
-    Region$$Table$$Base                      0x00004128   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x00004168   Number         0  anon$$obj.o(Region$$Table)
-    AD_last                                  0x10000000   Data           2  irq_adc.o(.data.AD_last)
-    SystemFrequency                          0x10000004   Data           4  system_lpc17xx.o(.data.SystemFrequency)
-    pos_x                                    0x10000008   Data           4  tetris.o(.data.pos_x)
-    system_status                            0x1000000c   Data           4  tetris.o(.data.system_status)
-    ScaleFlag                                0x1000001c   Data           1  system_lpc17xx.o(.bss.ScaleFlag)
-    active_id                                0x10000020   Data           4  tetris.o(.bss.active_id)
-    active_rot                               0x10000024   Data           4  tetris.o(.bss.active_rot)
-    lines_accumulator                        0x10000028   Data           4  tetris.o(.bss.lines_accumulator)
-    note_time                                0x1000002c   Data           4  irq_rit.o(.bss.note_time)
+    Refresh_Grid                             0x000006cd   Thumb Code   272  tetris.o(.text)
+    Activate_Half_Clear                      0x000007dd   Thumb Code   208  tetris.o(.text)
+    SlowDown                                 0x000008ad   Thumb Code    16  tetris.o(.text)
+    Spawn_Powerup                            0x000008bd   Thumb Code   156  tetris.o(.text)
+    Apply_Malus                              0x00000959   Thumb Code   310  tetris.o(.text)
+    Check_Lines                              0x00000a91   Thumb Code   464  tetris.o(.text)
+    Validate_Pos                             0x00000c61   Thumb Code   130  tetris.o(.text)
+    Generate_Block                           0x00000ce5   Thumb Code   634  tetris.o(.text)
+    Secure_Piece                             0x00000f61   Thumb Code   288  tetris.o(.text)
+    Piece_Shift                              0x00001081   Thumb Code   916  tetris.o(.text)
+    Instant_Fall                             0x00001415   Thumb Code   598  tetris.o(.text)
+    Game_Setup                               0x0000166d   Thumb Code   268  tetris.o(.text)
+    SystemInit                               0x00001799   Thumb Code   320  system_lpc17xx.o(.text)
+    Play_Note                                0x000018e9   Thumb Code    38  irq_rit.o(.text)
+    Play_Sound_Effect                        0x00001911   Thumb Code    52  irq_rit.o(.text)
+    RIT_IRQHandler                           0x00001945   Thumb Code   564  irq_rit.o(.text)
+    ADC_init                                 0x00001b79   Thumb Code   104  lib_adc.o(.text)
+    ADC_start_conversion                     0x00001be1   Thumb Code    18  lib_adc.o(.text)
+    enable_timer                             0x00001bf5   Thumb Code    32  lib_timer.o(.text)
+    disable_timer                            0x00001c15   Thumb Code    32  lib_timer.o(.text)
+    reset_timer                              0x00001c35   Thumb Code    34  lib_timer.o(.text)
+    init_timer                               0x00001c59   Thumb Code    96  lib_timer.o(.text)
+    joystick_init                            0x00001cb9   Thumb Code    82  lib_joystick.o(.text)
+    EINT0_IRQHandler                         0x00001d0d   Thumb Code    62  irq_button.o(.text)
+    EINT1_IRQHandler                         0x00001d4d   Thumb Code    62  irq_button.o(.text)
+    EINT2_IRQHandler                         0x00001d8d   Thumb Code    18  irq_button.o(.text)
+    LED_On                                   0x00001da1   Thumb Code    40  funct_led.o(.text)
+    LED_Off                                  0x00001dc9   Thumb Code    42  funct_led.o(.text)
+    LED_Out                                  0x00001df5   Thumb Code    68  funct_led.o(.text)
+    GetASCIICode                             0x00001e39   Thumb Code    42  asciilib.o(.text)
+    LCD_Initialization                       0x00001e65   Thumb Code  4466  glcd.o(.text)
+    LCD_Clear                                0x00002fd9   Thumb Code   292  glcd.o(.text)
+    LCD_GetPoint                             0x000030fd   Thumb Code   356  glcd.o(.text)
+    LCD_SetPoint                             0x00003261   Thumb Code   322  glcd.o(.text)
+    LCD_DrawLine                             0x000033a5   Thumb Code   224  glcd.o(.text)
+    PutChar                                  0x00003485   Thumb Code   102  glcd.o(.text)
+    GUI_Text                                 0x000034ed   Thumb Code   156  glcd.o(.text)
+    __2sprintf                               0x00003589   Thumb Code    34  noretval__2sprintf.o(.text)
+    __printf                                 0x000035b1   Thumb Code   104  __printf.o(.text)
+    _printf_int_dec                          0x00003619   Thumb Code   104  _printf_dec.o(.text)
+    srand                                    0x00003691   Thumb Code    42  rand.o(.text)
+    _rand_init                               0x000036bb   Thumb Code     4  rand.o(.text)
+    _printf_int_common                       0x000036cd   Thumb Code   178  _printf_intcommon.o(.text)
+    _printf_char_common                      0x0000378b   Thumb Code    32  _printf_char_common.o(.text)
+    _sputc                                   0x000037b1   Thumb Code    10  _sputc.o(.text)
+    __user_setup_stackheap                   0x000037bb   Thumb Code    74  sys_stackheap_outer.o(.text)
+    exit                                     0x00003805   Thumb Code    18  exit.o(.text)
+    __user_libspace                          0x00003819   Thumb Code     8  libspace.o(.text)
+    __user_perproc_libspace                  0x00003819   Thumb Code     0  libspace.o(.text)
+    __user_perthread_libspace                0x00003819   Thumb Code     0  libspace.o(.text)
+    __I$use$semihosting                      0x00003821   Thumb Code     0  use_no_semi.o(.text)
+    __use_no_semihosting_swi                 0x00003821   Thumb Code     2  use_no_semi.o(.text)
+    __semihosting_library_function           0x00003823   Thumb Code     0  indicate_semi.o(.text)
+    _sys_exit                                0x00003825   Thumb Code     8  sys_exit.o(.text)
+    BlockColors                              0x00003e20   Data          20  tetris.o(.rodata.BlockColors)
+    ShapeBlock                               0x00003e34   Data         448  tetris.o(.rodata.ShapeBlock)
+    bg_music                                 0x00003ff4   Data         160  irq_rit.o(.rodata.bg_music)
+    led_mask                                 0x00004094   Data          32  funct_led.o(.rodata.led_mask)
+    Region$$Table$$Base                      0x000040c8   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x00004108   Number         0  anon$$obj.o(Region$$Table)
+    pos_x                                    0x10000004   Data           4  tetris.o(.data.pos_x)
+    system_status                            0x10000008   Data           4  tetris.o(.data.system_status)
+    ScaleFlag                                0x10000020   Data           1  system_lpc17xx.o(.bss.ScaleFlag)
+    active_id                                0x10000024   Data           4  tetris.o(.bss.active_id)
+    active_rot                               0x10000028   Data           4  tetris.o(.bss.active_rot)
+    note_idx                                 0x1000002c   Data           4  irq_rit.o(.bss.note_idx)
     pos_y                                    0x10000030   Data           4  tetris.o(.bss.pos_y)
     record_score                             0x10000034   Data           4  tetris.o(.bss.record_score)
-    req_hard_drop                            0x10000038   Data           4  irq_rit.o(.bss.req_hard_drop)
-    req_move_right                           0x1000003c   Data           4  irq_rit.o(.bss.req_move_right)
-    req_pause                                0x10000040   Data           4  irq_rit.o(.bss.req_pause)
-    sfx_duration                             0x10000044   Data           4  irq_rit.o(.bss.sfx_duration)
-    _random_number_data                      0x2007c004   Data         228  rand.o(.bss)
-    __libspace_start                         0x2007c0e8   Data          96  libspace.o(.bss)
-    AD_current                               0x2007c148   Data           2  irq_adc.o(.bss.AD_current)
-    __temporary_stack_top$libspace           0x2007c148   Data           0  libspace.o(.bss)
+    req_gravity_step                         0x10000038   Data           4  irq_rit.o(.bss.req_gravity_step)
+    req_move_left                            0x1000003c   Data           4  irq_rit.o(.bss.req_move_left)
+    req_rotate                               0x10000040   Data           4  irq_rit.o(.bss.req_rotate)
+    req_start                                0x10000044   Data           4  irq_rit.o(.bss.req_start)
+    AD_last                                  0x2007c000   Data           2  irq_adc.o(.data.AD_last)
+    SystemFrequency                          0x2007c004   Data           4  system_lpc17xx.o(.data.SystemFrequency)
+    _random_number_data                      0x2007c008   Data         228  rand.o(.bss)
+    __libspace_start                         0x2007c0ec   Data          96  libspace.o(.bss)
+    AD_current                               0x2007c14c   Data           2  irq_adc.o(.bss.AD_current)
+    __temporary_stack_top$libspace           0x2007c14c   Data           0  libspace.o(.bss)
     current_points                           0x2007c15c   Data           4  tetris.o(.bss.current_points)
     grid_dim                                 0x2007c160   Data         200  tetris.o(.bss.grid_dim)
     led_value                                0x2007c228   Data           1  lib_led.o(.bss.led_value)
-    note_idx                                 0x2007c22c   Data           4  irq_rit.o(.bss.note_idx)
+    note_time                                0x2007c22c   Data           4  irq_rit.o(.bss.note_time)
     removed_lines                            0x2007c230   Data           4  tetris.o(.bss.removed_lines)
-    req_gravity_step                         0x2007c234   Data           4  irq_rit.o(.bss.req_gravity_step)
-    req_move_left                            0x2007c238   Data           4  irq_rit.o(.bss.req_move_left)
-    req_rotate                               0x2007c23c   Data           4  irq_rit.o(.bss.req_rotate)
-    req_start                                0x2007c240   Data           4  irq_rit.o(.bss.req_start)
+    req_hard_drop                            0x2007c234   Data           4  irq_rit.o(.bss.req_hard_drop)
+    req_move_right                           0x2007c238   Data           4  irq_rit.o(.bss.req_move_right)
+    req_pause                                0x2007c23c   Data           4  irq_rit.o(.bss.req_pause)
+    sfx_duration                             0x2007c240   Data           4  irq_rit.o(.bss.sfx_duration)
     slow_down_timer                          0x2007c244   Data           4  tetris.o(.bss.slow_down_timer)
 
 
@@ -793,167 +788,167 @@ Memory Map of the image
 
   Image Entry point : 0x000000cd
 
-  Load Region LR_IROM1 (Base: 0x00000000, Size: 0x0000417c, Max: 0x00080000, ABSOLUTE)
+  Load Region LR_IROM1 (Base: 0x00000000, Size: 0x00004120, Max: 0x00080000, ABSOLUTE)
 
-    Execution Region ER_IROM1 (Exec base: 0x00000000, Load base: 0x00000000, Size: 0x00004168, Max: 0x00080000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x00000000, Load base: 0x00000000, Size: 0x00004108, Max: 0x00080000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x00000000   0x00000000   0x000000cc   Data   RO            3    RESET               startup_lpc17xx.o
-    0x000000cc   0x000000cc   0x00000008   Code   RO          237  * !!!main             c_w.l(__main.o)
-    0x000000d4   0x000000d4   0x0000005c   Code   RO          413    !!!scatter          c_w.l(__scatter.o)
-    0x00000130   0x00000130   0x0000001a   Code   RO          417    !!handler_copy      c_w.l(__scatter_copy.o)
+    0x000000cc   0x000000cc   0x00000008   Code   RO          236  * !!!main             c_w.l(__main.o)
+    0x000000d4   0x000000d4   0x0000005c   Code   RO          412    !!!scatter          c_w.l(__scatter.o)
+    0x00000130   0x00000130   0x0000001a   Code   RO          416    !!handler_copy      c_w.l(__scatter_copy.o)
     0x0000014a   0x0000014a   0x00000002   PAD
-    0x0000014c   0x0000014c   0x00000002   Code   RO          414    !!handler_null      c_w.l(__scatter.o)
+    0x0000014c   0x0000014c   0x00000002   Code   RO          413    !!handler_null      c_w.l(__scatter.o)
     0x0000014e   0x0000014e   0x00000002   PAD
-    0x00000150   0x00000150   0x0000001c   Code   RO          419    !!handler_zi        c_w.l(__scatter_zi.o)
-    0x0000016c   0x0000016c   0x00000000   Code   RO          227    .ARM.Collect$$_printf_percent$$00000000  c_w.l(_printf_percent.o)
-    0x0000016c   0x0000016c   0x00000006   Code   RO          226    .ARM.Collect$$_printf_percent$$00000009  c_w.l(_printf_d.o)
-    0x00000172   0x00000172   0x00000004   Code   RO          246    .ARM.Collect$$_printf_percent$$00000017  c_w.l(_printf_percent_end.o)
-    0x00000176   0x00000176   0x00000002   Code   RO          330    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
-    0x00000178   0x00000178   0x00000000   Code   RO          250    .ARM.Collect$$libinit$$00000002  c_w.l(libinit2.o)
-    0x00000178   0x00000178   0x00000000   Code   RO          252    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
-    0x00000178   0x00000178   0x00000000   Code   RO          254    .ARM.Collect$$libinit$$00000006  c_w.l(libinit2.o)
-    0x00000178   0x00000178   0x00000000   Code   RO          257    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
-    0x00000178   0x00000178   0x00000000   Code   RO          259    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
-    0x00000178   0x00000178   0x00000004   Code   RO          260    .ARM.Collect$$libinit$$0000000F  c_w.l(libinit2.o)
-    0x0000017c   0x0000017c   0x00000000   Code   RO          261    .ARM.Collect$$libinit$$00000010  c_w.l(libinit2.o)
-    0x0000017c   0x0000017c   0x00000000   Code   RO          264    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
-    0x0000017c   0x0000017c   0x00000000   Code   RO          266    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
-    0x0000017c   0x0000017c   0x00000000   Code   RO          268    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
-    0x0000017c   0x0000017c   0x00000000   Code   RO          270    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
-    0x0000017c   0x0000017c   0x00000000   Code   RO          272    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
-    0x0000017c   0x0000017c   0x00000000   Code   RO          274    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
-    0x0000017c   0x0000017c   0x00000000   Code   RO          276    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
-    0x0000017c   0x0000017c   0x00000000   Code   RO          278    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
-    0x0000017c   0x0000017c   0x00000000   Code   RO          280    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
-    0x0000017c   0x0000017c   0x00000000   Code   RO          282    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
-    0x0000017c   0x0000017c   0x00000000   Code   RO          284    .ARM.Collect$$libinit$$00000027  c_w.l(libinit2.o)
-    0x0000017c   0x0000017c   0x00000000   Code   RO          288    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
-    0x0000017c   0x0000017c   0x00000000   Code   RO          290    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
-    0x0000017c   0x0000017c   0x00000000   Code   RO          292    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
-    0x0000017c   0x0000017c   0x00000000   Code   RO          294    .ARM.Collect$$libinit$$00000034  c_w.l(libinit2.o)
-    0x0000017c   0x0000017c   0x00000002   Code   RO          295    .ARM.Collect$$libinit$$00000035  c_w.l(libinit2.o)
-    0x0000017e   0x0000017e   0x00000002   Code   RO          372    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
-    0x00000180   0x00000180   0x00000000   Code   RO          380    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
-    0x00000180   0x00000180   0x00000000   Code   RO          382    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
-    0x00000180   0x00000180   0x00000000   Code   RO          385    .ARM.Collect$$libshutdown$$00000007  c_w.l(libshutdown2.o)
-    0x00000180   0x00000180   0x00000000   Code   RO          388    .ARM.Collect$$libshutdown$$0000000A  c_w.l(libshutdown2.o)
-    0x00000180   0x00000180   0x00000000   Code   RO          390    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
-    0x00000180   0x00000180   0x00000000   Code   RO          393    .ARM.Collect$$libshutdown$$0000000F  c_w.l(libshutdown2.o)
-    0x00000180   0x00000180   0x00000002   Code   RO          394    .ARM.Collect$$libshutdown$$00000010  c_w.l(libshutdown2.o)
-    0x00000182   0x00000182   0x00000000   Code   RO          239    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
-    0x00000182   0x00000182   0x00000000   Code   RO          297    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
-    0x00000182   0x00000182   0x00000006   Code   RO          309    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
-    0x00000188   0x00000188   0x00000000   Code   RO          299    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
-    0x00000188   0x00000188   0x00000004   Code   RO          300    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
-    0x0000018c   0x0000018c   0x00000000   Code   RO          302    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
-    0x0000018c   0x0000018c   0x00000008   Code   RO          303    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
-    0x00000194   0x00000194   0x00000002   Code   RO          338    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
-    0x00000196   0x00000196   0x00000000   Code   RO          350    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
-    0x00000196   0x00000196   0x00000004   Code   RO          351    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
-    0x0000019a   0x0000019a   0x00000006   Code   RO          352    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
-    0x000001a0   0x000001a0   0x00000034   Code   RO          228    .emb_text           c_w.l(rand.o)
+    0x00000150   0x00000150   0x0000001c   Code   RO          418    !!handler_zi        c_w.l(__scatter_zi.o)
+    0x0000016c   0x0000016c   0x00000000   Code   RO          226    .ARM.Collect$$_printf_percent$$00000000  c_w.l(_printf_percent.o)
+    0x0000016c   0x0000016c   0x00000006   Code   RO          225    .ARM.Collect$$_printf_percent$$00000009  c_w.l(_printf_d.o)
+    0x00000172   0x00000172   0x00000004   Code   RO          245    .ARM.Collect$$_printf_percent$$00000017  c_w.l(_printf_percent_end.o)
+    0x00000176   0x00000176   0x00000002   Code   RO          329    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
+    0x00000178   0x00000178   0x00000000   Code   RO          249    .ARM.Collect$$libinit$$00000002  c_w.l(libinit2.o)
+    0x00000178   0x00000178   0x00000000   Code   RO          251    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
+    0x00000178   0x00000178   0x00000000   Code   RO          253    .ARM.Collect$$libinit$$00000006  c_w.l(libinit2.o)
+    0x00000178   0x00000178   0x00000000   Code   RO          256    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
+    0x00000178   0x00000178   0x00000000   Code   RO          258    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
+    0x00000178   0x00000178   0x00000004   Code   RO          259    .ARM.Collect$$libinit$$0000000F  c_w.l(libinit2.o)
+    0x0000017c   0x0000017c   0x00000000   Code   RO          260    .ARM.Collect$$libinit$$00000010  c_w.l(libinit2.o)
+    0x0000017c   0x0000017c   0x00000000   Code   RO          263    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
+    0x0000017c   0x0000017c   0x00000000   Code   RO          265    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
+    0x0000017c   0x0000017c   0x00000000   Code   RO          267    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
+    0x0000017c   0x0000017c   0x00000000   Code   RO          269    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
+    0x0000017c   0x0000017c   0x00000000   Code   RO          271    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
+    0x0000017c   0x0000017c   0x00000000   Code   RO          273    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
+    0x0000017c   0x0000017c   0x00000000   Code   RO          275    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
+    0x0000017c   0x0000017c   0x00000000   Code   RO          277    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
+    0x0000017c   0x0000017c   0x00000000   Code   RO          279    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
+    0x0000017c   0x0000017c   0x00000000   Code   RO          281    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
+    0x0000017c   0x0000017c   0x00000000   Code   RO          283    .ARM.Collect$$libinit$$00000027  c_w.l(libinit2.o)
+    0x0000017c   0x0000017c   0x00000000   Code   RO          287    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
+    0x0000017c   0x0000017c   0x00000000   Code   RO          289    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
+    0x0000017c   0x0000017c   0x00000000   Code   RO          291    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
+    0x0000017c   0x0000017c   0x00000000   Code   RO          293    .ARM.Collect$$libinit$$00000034  c_w.l(libinit2.o)
+    0x0000017c   0x0000017c   0x00000002   Code   RO          294    .ARM.Collect$$libinit$$00000035  c_w.l(libinit2.o)
+    0x0000017e   0x0000017e   0x00000002   Code   RO          371    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
+    0x00000180   0x00000180   0x00000000   Code   RO          379    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
+    0x00000180   0x00000180   0x00000000   Code   RO          381    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
+    0x00000180   0x00000180   0x00000000   Code   RO          384    .ARM.Collect$$libshutdown$$00000007  c_w.l(libshutdown2.o)
+    0x00000180   0x00000180   0x00000000   Code   RO          387    .ARM.Collect$$libshutdown$$0000000A  c_w.l(libshutdown2.o)
+    0x00000180   0x00000180   0x00000000   Code   RO          389    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
+    0x00000180   0x00000180   0x00000000   Code   RO          392    .ARM.Collect$$libshutdown$$0000000F  c_w.l(libshutdown2.o)
+    0x00000180   0x00000180   0x00000002   Code   RO          393    .ARM.Collect$$libshutdown$$00000010  c_w.l(libshutdown2.o)
+    0x00000182   0x00000182   0x00000000   Code   RO          238    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
+    0x00000182   0x00000182   0x00000000   Code   RO          296    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
+    0x00000182   0x00000182   0x00000006   Code   RO          308    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
+    0x00000188   0x00000188   0x00000000   Code   RO          298    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
+    0x00000188   0x00000188   0x00000004   Code   RO          299    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
+    0x0000018c   0x0000018c   0x00000000   Code   RO          301    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
+    0x0000018c   0x0000018c   0x00000008   Code   RO          302    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
+    0x00000194   0x00000194   0x00000002   Code   RO          337    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
+    0x00000196   0x00000196   0x00000000   Code   RO          349    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
+    0x00000196   0x00000196   0x00000004   Code   RO          350    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
+    0x0000019a   0x0000019a   0x00000006   Code   RO          351    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
+    0x000001a0   0x000001a0   0x00000034   Code   RO          227    .emb_text           c_w.l(rand.o)
     0x000001d4   0x000001d4   0x00000034   Code   RO            5    .text               startup_lpc17xx.o
-    0x00000208   0x00000208   0x00000072   Code   RO           85    .text               lib_rit.o
+    0x00000208   0x00000208   0x00000072   Code   RO           84    .text               lib_rit.o
     0x0000027a   0x0000027a   0x00000002   PAD
-    0x0000027c   0x0000027c   0x0000005e   Code   RO           93    .text               irq_adc.o
+    0x0000027c   0x0000027c   0x0000005e   Code   RO           92    .text               irq_adc.o
     0x000002da   0x000002da   0x00000002   PAD
-    0x000002dc   0x000002dc   0x0000001a   Code   RO          109    .text               irq_timer.o
-    0x000002f6   0x000002f6   0x00000006   Code   RO          235    .text               c_w.l(heapauxi.o)
+    0x000002dc   0x000002dc   0x0000001a   Code   RO          108    .text               irq_timer.o
+    0x000002f6   0x000002f6   0x00000006   Code   RO          234    .text               c_w.l(heapauxi.o)
     0x000002fc   0x000002fc   0x00000004   Code   RO            4    .ARM.__at_0x02FC    startup_lpc17xx.o
     0x00000300   0x00000300   0x000001f8   Code   RO           13    .text               sample.o
-    0x000004f8   0x000004f8   0x00001300   Code   RO           23    .text               tetris.o
-    0x000017f8   0x000017f8   0x00000150   Code   RO           47    .text               system_lpc17xx.o
-    0x00001948   0x00001948   0x00000290   Code   RO           57    .text               irq_rit.o
-    0x00001bd8   0x00001bd8   0x0000007a   Code   RO          102    .text               lib_adc.o
-    0x00001c52   0x00001c52   0x00000002   PAD
-    0x00001c54   0x00001c54   0x000000c4   Code   RO          116    .text               lib_timer.o
-    0x00001d18   0x00001d18   0x00000052   Code   RO          131    .text               lib_joystick.o
-    0x00001d6a   0x00001d6a   0x00000002   PAD
-    0x00001d6c   0x00001d6c   0x00000092   Code   RO          138    .text               irq_button.o
-    0x00001dfe   0x00001dfe   0x00000002   PAD
-    0x00001e00   0x00001e00   0x00000098   Code   RO          152    .text               funct_led.o
-    0x00001e98   0x00001e98   0x0000002a   Code   RO          169    .text               asciilib.o
-    0x00001ec2   0x00001ec2   0x00000002   PAD
-    0x00001ec4   0x00001ec4   0x00001724   Code   RO          178    .text               glcd.o
-    0x000035e8   0x000035e8   0x00000028   Code   RO          200    .text               c_w.l(noretval__2sprintf.o)
-    0x00003610   0x00003610   0x00000068   Code   RO          202    .text               c_w.l(__printf.o)
-    0x00003678   0x00003678   0x00000078   Code   RO          204    .text               c_w.l(_printf_dec.o)
-    0x000036f0   0x000036f0   0x0000003c   Code   RO          229    .text               c_w.l(rand.o)
-    0x0000372c   0x0000372c   0x000000b2   Code   RO          240    .text               c_w.l(_printf_intcommon.o)
-    0x000037de   0x000037de   0x00000002   PAD
-    0x000037e0   0x000037e0   0x00000030   Code   RO          242    .text               c_w.l(_printf_char_common.o)
-    0x00003810   0x00003810   0x0000000a   Code   RO          244    .text               c_w.l(_sputc.o)
-    0x0000381a   0x0000381a   0x0000004a   Code   RO          317    .text               c_w.l(sys_stackheap_outer.o)
-    0x00003864   0x00003864   0x00000012   Code   RO          319    .text               c_w.l(exit.o)
-    0x00003876   0x00003876   0x00000002   PAD
-    0x00003878   0x00003878   0x00000008   Code   RO          335    .text               c_w.l(libspace.o)
-    0x00003880   0x00003880   0x00000002   Code   RO          346    .text               c_w.l(use_no_semi.o)
-    0x00003882   0x00003882   0x00000000   Code   RO          348    .text               c_w.l(indicate_semi.o)
-    0x00003882   0x00003882   0x00000002   PAD
-    0x00003884   0x00003884   0x0000000c   Code   RO          362    .text               c_w.l(sys_exit.o)
-    0x00003890   0x00003890   0x000005f0   Data   RO          171    .rodata.AsciiLib    asciilib.o
-    0x00003e80   0x00003e80   0x00000014   Data   RO           35    .rodata.BlockColors  tetris.o
-    0x00003e94   0x00003e94   0x000001c0   Data   RO           36    .rodata.ShapeBlock  tetris.o
-    0x00004054   0x00004054   0x000000a0   Data   RO           69    .rodata.bg_music    irq_rit.o
-    0x000040f4   0x000040f4   0x00000020   Data   RO          154    .rodata.led_mask    funct_led.o
-    0x00004114   0x00004114   0x00000007   Data   RO           15    .rodata.str1.1      sample.o
-    0x0000411b   0x0000411b   0x0000000d   Data   RO           37    .rodata.str1.1      tetris.o
-    0x00004128   0x00004128   0x00000040   Data   RO          412    Region$$Table       anon$$obj.o
+    0x000004f8   0x000004f8   0x000012a0   Code   RO           23    .text               tetris.o
+    0x00001798   0x00001798   0x00000150   Code   RO           46    .text               system_lpc17xx.o
+    0x000018e8   0x000018e8   0x00000290   Code   RO           56    .text               irq_rit.o
+    0x00001b78   0x00001b78   0x0000007a   Code   RO          101    .text               lib_adc.o
+    0x00001bf2   0x00001bf2   0x00000002   PAD
+    0x00001bf4   0x00001bf4   0x000000c4   Code   RO          115    .text               lib_timer.o
+    0x00001cb8   0x00001cb8   0x00000052   Code   RO          130    .text               lib_joystick.o
+    0x00001d0a   0x00001d0a   0x00000002   PAD
+    0x00001d0c   0x00001d0c   0x00000092   Code   RO          137    .text               irq_button.o
+    0x00001d9e   0x00001d9e   0x00000002   PAD
+    0x00001da0   0x00001da0   0x00000098   Code   RO          151    .text               funct_led.o
+    0x00001e38   0x00001e38   0x0000002a   Code   RO          168    .text               asciilib.o
+    0x00001e62   0x00001e62   0x00000002   PAD
+    0x00001e64   0x00001e64   0x00001724   Code   RO          177    .text               glcd.o
+    0x00003588   0x00003588   0x00000028   Code   RO          199    .text               c_w.l(noretval__2sprintf.o)
+    0x000035b0   0x000035b0   0x00000068   Code   RO          201    .text               c_w.l(__printf.o)
+    0x00003618   0x00003618   0x00000078   Code   RO          203    .text               c_w.l(_printf_dec.o)
+    0x00003690   0x00003690   0x0000003c   Code   RO          228    .text               c_w.l(rand.o)
+    0x000036cc   0x000036cc   0x000000b2   Code   RO          239    .text               c_w.l(_printf_intcommon.o)
+    0x0000377e   0x0000377e   0x00000002   PAD
+    0x00003780   0x00003780   0x00000030   Code   RO          241    .text               c_w.l(_printf_char_common.o)
+    0x000037b0   0x000037b0   0x0000000a   Code   RO          243    .text               c_w.l(_sputc.o)
+    0x000037ba   0x000037ba   0x0000004a   Code   RO          316    .text               c_w.l(sys_stackheap_outer.o)
+    0x00003804   0x00003804   0x00000012   Code   RO          318    .text               c_w.l(exit.o)
+    0x00003816   0x00003816   0x00000002   PAD
+    0x00003818   0x00003818   0x00000008   Code   RO          334    .text               c_w.l(libspace.o)
+    0x00003820   0x00003820   0x00000002   Code   RO          345    .text               c_w.l(use_no_semi.o)
+    0x00003822   0x00003822   0x00000000   Code   RO          347    .text               c_w.l(indicate_semi.o)
+    0x00003822   0x00003822   0x00000002   PAD
+    0x00003824   0x00003824   0x0000000c   Code   RO          361    .text               c_w.l(sys_exit.o)
+    0x00003830   0x00003830   0x000005f0   Data   RO          170    .rodata.AsciiLib    asciilib.o
+    0x00003e20   0x00003e20   0x00000014   Data   RO           34    .rodata.BlockColors  tetris.o
+    0x00003e34   0x00003e34   0x000001c0   Data   RO           35    .rodata.ShapeBlock  tetris.o
+    0x00003ff4   0x00003ff4   0x000000a0   Data   RO           68    .rodata.bg_music    irq_rit.o
+    0x00004094   0x00004094   0x00000020   Data   RO          153    .rodata.led_mask    funct_led.o
+    0x000040b4   0x000040b4   0x00000007   Data   RO           15    .rodata.str1.1      sample.o
+    0x000040bb   0x000040bb   0x0000000d   Data   RO           36    .rodata.str1.1      tetris.o
+    0x000040c8   0x000040c8   0x00000040   Data   RO          411    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x10000000, Load base: 0x00004168, Size: 0x00000248, Max: 0x00008000, ABSOLUTE)
+    Execution Region RW_IRAM1 (Exec base: 0x10000000, Load base: 0x00004108, Size: 0x00000248, Max: 0x00008000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x10000000   0x00004168   0x00000002   Data   RW           95    .data.AD_last       irq_adc.o
-    0x10000002   0x0000416a   0x00000002   PAD
-    0x10000004   0x0000416c   0x00000004   Data   RW           49    .data.SystemFrequency  system_lpc17xx.o
-    0x10000008   0x00004170   0x00000004   Data   RW           27    .data.pos_x         tetris.o
-    0x1000000c   0x00004174   0x00000004   Data   RW           32    .data.system_status  tetris.o
-    0x10000010        -       0x00000004   Zero   RW           72    .bss.RIT_IRQHandler.button_key2  irq_rit.o
-    0x10000014        -       0x00000004   Zero   RW           76    .bss.RIT_IRQHandler.gravity_tick  irq_rit.o
-    0x10000018        -       0x00000004   Zero   RW           74    .bss.RIT_IRQHandler.joystick_right  irq_rit.o
-    0x1000001c        -       0x00000001   Zero   RW           50    .bss.ScaleFlag      system_lpc17xx.o
-    0x1000001d   0x00004178   0x00000003   PAD
-    0x10000020        -       0x00000004   Zero   RW           25    .bss.active_id      tetris.o
-    0x10000024        -       0x00000004   Zero   RW           26    .bss.active_rot     tetris.o
-    0x10000028        -       0x00000004   Zero   RW           34    .bss.lines_accumulator  tetris.o
-    0x1000002c        -       0x00000004   Zero   RW           68    .bss.note_time      irq_rit.o
+    0x10000000   0x00004108   0x00000004   Data   RW           38    .data.Generate_Block.upcoming  tetris.o
+    0x10000004   0x0000410c   0x00000004   Data   RW           27    .data.pos_x         tetris.o
+    0x10000008   0x00004110   0x00000004   Data   RW           32    .data.system_status  tetris.o
+    0x1000000c   0x00004114   0x00000004   PAD
+    0x10000010        -       0x00000004   Zero   RW           76    .bss.RIT_IRQHandler.adc_div  irq_rit.o
+    0x10000014        -       0x00000004   Zero   RW           70    .bss.RIT_IRQHandler.button_key1  irq_rit.o
+    0x10000018        -       0x00000004   Zero   RW           72    .bss.RIT_IRQHandler.joystick_left  irq_rit.o
+    0x1000001c        -       0x00000004   Zero   RW           74    .bss.RIT_IRQHandler.joystick_up  irq_rit.o
+    0x10000020        -       0x00000001   Zero   RW           49    .bss.ScaleFlag      system_lpc17xx.o
+    0x10000021   0x00004114   0x00000003   PAD
+    0x10000024        -       0x00000004   Zero   RW           25    .bss.active_id      tetris.o
+    0x10000028        -       0x00000004   Zero   RW           26    .bss.active_rot     tetris.o
+    0x1000002c        -       0x00000004   Zero   RW           66    .bss.note_idx       irq_rit.o
     0x10000030        -       0x00000004   Zero   RW           28    .bss.pos_y          tetris.o
     0x10000034        -       0x00000004   Zero   RW           30    .bss.record_score   tetris.o
-    0x10000038        -       0x00000004   Zero   RW           64    .bss.req_hard_drop  irq_rit.o
-    0x1000003c        -       0x00000004   Zero   RW           62    .bss.req_move_right  irq_rit.o
-    0x10000040        -       0x00000004   Zero   RW           60    .bss.req_pause      irq_rit.o
-    0x10000044        -       0x00000004   Zero   RW           66    .bss.sfx_duration   irq_rit.o
+    0x10000038        -       0x00000004   Zero   RW           64    .bss.req_gravity_step  irq_rit.o
+    0x1000003c        -       0x00000004   Zero   RW           60    .bss.req_move_left  irq_rit.o
+    0x10000040        -       0x00000004   Zero   RW           62    .bss.req_rotate     irq_rit.o
+    0x10000044        -       0x00000004   Zero   RW           58    .bss.req_start      irq_rit.o
     0x10000048        -       0x00000000   Zero   RW            2    HEAP                startup_lpc17xx.o
     0x10000048        -       0x00000200   Zero   RW            1    STACK               startup_lpc17xx.o
 
 
-    Execution Region RW_IRAM2 (Exec base: 0x2007c000, Load base: 0x00004178, Size: 0x00000248, Max: 0x00008000, ABSOLUTE)
+    Execution Region RW_IRAM2 (Exec base: 0x2007c000, Load base: 0x00004118, Size: 0x00000248, Max: 0x00008000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x2007c000   0x00004178   0x00000004   Data   RW           39    .data.Generate_Block.upcoming  tetris.o
-    0x2007c004        -       0x000000e4   Zero   RW          230    .bss                c_w.l(rand.o)
-    0x2007c0e8        -       0x00000060   Zero   RW          336    .bss                c_w.l(libspace.o)
-    0x2007c148        -       0x00000002   Zero   RW           96    .bss.AD_current     irq_adc.o
-    0x2007c14a   0x0000417c   0x00000002   PAD
-    0x2007c14c        -       0x00000004   Zero   RW           77    .bss.RIT_IRQHandler.adc_div  irq_rit.o
-    0x2007c150        -       0x00000004   Zero   RW           71    .bss.RIT_IRQHandler.button_key1  irq_rit.o
-    0x2007c154        -       0x00000004   Zero   RW           73    .bss.RIT_IRQHandler.joystick_left  irq_rit.o
-    0x2007c158        -       0x00000004   Zero   RW           75    .bss.RIT_IRQHandler.joystick_up  irq_rit.o
+    0x2007c000   0x00004118   0x00000002   Data   RW           94    .data.AD_last       irq_adc.o
+    0x2007c002   0x0000411a   0x00000002   PAD
+    0x2007c004   0x0000411c   0x00000004   Data   RW           48    .data.SystemFrequency  system_lpc17xx.o
+    0x2007c008        -       0x000000e4   Zero   RW          229    .bss                c_w.l(rand.o)
+    0x2007c0ec        -       0x00000060   Zero   RW          335    .bss                c_w.l(libspace.o)
+    0x2007c14c        -       0x00000002   Zero   RW           95    .bss.AD_current     irq_adc.o
+    0x2007c14e   0x00004120   0x00000002   PAD
+    0x2007c150        -       0x00000004   Zero   RW           71    .bss.RIT_IRQHandler.button_key2  irq_rit.o
+    0x2007c154        -       0x00000004   Zero   RW           75    .bss.RIT_IRQHandler.gravity_tick  irq_rit.o
+    0x2007c158        -       0x00000004   Zero   RW           73    .bss.RIT_IRQHandler.joystick_right  irq_rit.o
     0x2007c15c        -       0x00000004   Zero   RW           29    .bss.current_points  tetris.o
-    0x2007c160        -       0x000000c8   Zero   RW           38    .bss.grid_dim       tetris.o
-    0x2007c228        -       0x00000001   Zero   RW          163    .bss.led_value      lib_led.o
-    0x2007c229   0x0000417c   0x00000003   PAD
-    0x2007c22c        -       0x00000004   Zero   RW           67    .bss.note_idx       irq_rit.o
+    0x2007c160        -       0x000000c8   Zero   RW           37    .bss.grid_dim       tetris.o
+    0x2007c228        -       0x00000001   Zero   RW          162    .bss.led_value      lib_led.o
+    0x2007c229   0x00004120   0x00000003   PAD
+    0x2007c22c        -       0x00000004   Zero   RW           67    .bss.note_time      irq_rit.o
     0x2007c230        -       0x00000004   Zero   RW           31    .bss.removed_lines  tetris.o
-    0x2007c234        -       0x00000004   Zero   RW           65    .bss.req_gravity_step  irq_rit.o
-    0x2007c238        -       0x00000004   Zero   RW           61    .bss.req_move_left  irq_rit.o
-    0x2007c23c        -       0x00000004   Zero   RW           63    .bss.req_rotate     irq_rit.o
-    0x2007c240        -       0x00000004   Zero   RW           59    .bss.req_start      irq_rit.o
+    0x2007c234        -       0x00000004   Zero   RW           63    .bss.req_hard_drop  irq_rit.o
+    0x2007c238        -       0x00000004   Zero   RW           61    .bss.req_move_right  irq_rit.o
+    0x2007c23c        -       0x00000004   Zero   RW           59    .bss.req_pause      irq_rit.o
+    0x2007c240        -       0x00000004   Zero   RW           65    .bss.sfx_duration   irq_rit.o
     0x2007c244        -       0x00000004   Zero   RW           33    .bss.slow_down_timer  tetris.o
 
 
@@ -979,12 +974,12 @@ Image component sizes
        504          8          7          0          0       3543   sample.o
         56         22        204          0        512       1056   startup_lpc17xx.o
        336         20          0          4          1       2194   system_lpc17xx.o
-      4864         32        481         12        232      12044   tetris.o
+      4768         32        481         12        228      11843   tetris.o
 
     ----------------------------------------------------------------------
-     13326         82       2468         20        824      68075   Object Totals
+     13230         82       2468         20        824      67874   Object Totals
          0          0         64          0          0          0   (incl. Generated)
-        12          0          0          2          8          0   (incl. Padding)
+        12          0          0          2         12          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -1041,15 +1036,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     14276        144       2468         20       1148      68615   Grand Totals
-     14276        144       2468         20       1148      68615   ELF Image Totals
-     14276        144       2468         20          0          0   ROM Totals
+     14180        144       2468         20       1148      68414   Grand Totals
+     14180        144       2468         20       1148      68414   ELF Image Totals
+     14180        144       2468         20          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                16744 (  16.35kB)
+    Total RO  Size (Code + RO Data)                16648 (  16.26kB)
     Total RW  Size (RW Data + ZI Data)              1168 (   1.14kB)
-    Total ROM Size (Code + RO Data + RW Data)      16764 (  16.37kB)
+    Total ROM Size (Code + RO Data + RW Data)      16668 (  16.28kB)
 
 ==============================================================================
 

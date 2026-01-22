@@ -13,8 +13,8 @@
 #define STATUS_RUN  1
 #define STATUS_END  2
 
-#define ID_HALF_CLEAR 8
-#define ID_SLOW_DOWN  9
+#define ID_HALF_CLEAR 9  
+#define ID_SLOW_DOWN  10
 
 extern volatile int system_status;
 extern volatile int current_points;

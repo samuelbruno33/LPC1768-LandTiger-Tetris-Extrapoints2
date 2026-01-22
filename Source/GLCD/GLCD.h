@@ -70,6 +70,9 @@
 #define Green          0x07E0
 #define Cyan           0x7FFF
 #define Yellow         0xFFE0
+#define Orange  			 0xFD20
+#define Pink    			 0xF81F
+
 
 /******************************************************************************
 * Function Name  : RGB565CONVERT

@@ -1800,7 +1800,7 @@ typedef struct
   volatile uint32_t Module_ID;
 } LPC_EMAC_TypeDef;
 # 27 "./Source/GLCD\\GLCD.h" 2
-# 90 "./Source/GLCD\\GLCD.h"
+# 93 "./Source/GLCD\\GLCD.h"
 void LCD_Initialization(void);
 void LCD_Clear(uint16_t Color);
 uint16_t LCD_GetPoint(uint16_t Xpos,uint16_t Ypos);
@@ -2306,9 +2306,7 @@ extern void TIMER0_IRQHandler (void);
 extern void TIMER1_IRQHandler (void);
 # 6 "Source/tetris.c" 2
 
-// DEFINIZIONE FONDAMENTALE MANCANTE PRIMA
-uint16_t AREA[20][10];
-
+volatile uint8_t grid_dim[20][10];
 volatile int active_id = 0;
 volatile int active_rot = 0;
 volatile int pos_x = 3;
@@ -2316,14 +2314,12 @@ volatile int pos_y = 0;
 volatile int current_points = 0;
 volatile int record_score = 0;
 volatile int removed_lines = 0;
-volatile int system_status = 2; // Default state
+volatile int system_status = 2;
 
 // Variables for powerup
 volatile int slow_down_timer = 0;
-int lines_accumulator = 0;
 
-// Array colori aggiornato con 0xFFFF e 0xF7DE per i powerup
-const uint16_t BlockColors[10] = {0x7FFF, 0x001F, 0xF800, 0xFFE0, 0x07E0, 0xF81F, 0xF800, 0xFFFF, 0xF7DE, 0x0000};
+const uint16_t BlockColors[10] = {0x7FFF, 0x001F, 0xF800, 0xFFE0, 0x07E0, 0xF81F, 0xFFFF, 0xF7DE, 0xFD20, 0xF81F};
 
 const uint8_t ShapeBlock[7][4][4][4] = {
     // I Shape
@@ -2345,171 +2341,122 @@ const uint8_t ShapeBlock[7][4][4][4] = {
 extern void Play_Sound_Effect(int freq, int duration);
 
 void Paint_Pixel_Block(int r, int c, uint16_t color_val) {
-    int i, j;
-    int px_start = 4 + (c * 12);
-    int py_start = 0 + (r * 12);
+  int i, j;
+  int px_start = 4 + (c * 12);
+  int py_start = 0 + (r * 12);
 
-    for(i = 0; i < 12; i++) {
-        for(j = 0; j < 12; j++) {
-            // Draw border or fill
-            if (i == 0 || i == 12 -1 || j == 0 || j == 12 -1) {
-                LCD_SetPoint(px_start + j, py_start + i, 0x0000);
-            } else {
-                LCD_SetPoint(px_start + j, py_start + i, color_val);
-            }
-        }
+  for (i = 0; i < 12; i++) {
+    for (j = 0; j < 12; j++) {
+      if (i == 0 || i == 12 - 1 || j == 0 || j == 12 - 1) {
+        LCD_SetPoint(px_start + j, py_start + i, 0x0000);
+      } else {
+        LCD_SetPoint(px_start + j, py_start + i, color_val);
+      }
     }
+  }
 }
 
 void Render_Shape(int tx, int ty, int tid, int trot, uint16_t tcolor) {
-    int r, c;
-    for(r = 0; r < 4; r++) {
-        for(c = 0; c < 4; c++) {
-            if(ShapeBlock[tid][trot][r][c] == 1) {
-                if (ty + r >= 0 && ty + r < 20 && tx + c >= 0 && tx + c < 10) {
-                     Paint_Pixel_Block(ty + r, tx + c, tcolor);
-                }
-            }
+  int r, c;
+  for (r = 0; r < 4; r++) {
+    for (c = 0; c < 4; c++) {
+      if (ShapeBlock[tid][trot][r][c] == 1) {
+        if (ty + r >= 0 && ty + r < 20 && tx + c >= 0 && tx + c < 10) {
+          Paint_Pixel_Block(ty + r, tx + c, tcolor);
         }
+      }
     }
+  }
 }
 
 void Refresh_UI(void) {
-    char buffer[12];
-    sprintf(buffer, "%d", current_points);
-    GUI_Text(140, 100, (uint8_t *)buffer, 0xFFFF, 0x0000);
-    sprintf(buffer, "%d", removed_lines);
-    GUI_Text(140, 160, (uint8_t *)buffer, 0xFFFF, 0x0000);
-    sprintf(buffer, "%d", record_score);
-    GUI_Text(140, 40, (uint8_t *)buffer, 0xFFFF, 0x0000);
+  char buffer[12];
+  sprintf(buffer, "%d", current_points);
+  GUI_Text(140, 100, (uint8_t * ) buffer, 0xFFFF, 0x0000);
+  sprintf(buffer, "%d", removed_lines);
+  GUI_Text(140, 160, (uint8_t * ) buffer, 0xFFFF, 0x0000);
+  sprintf(buffer, "%d", record_score);
+  GUI_Text(140, 40, (uint8_t * ) buffer, 0xFFFF, 0x0000);
 }
 
 void Refresh_Grid(void) {
-    int i, j;
-    for(i = 0; i < 20; i++) {
-        for(j = 0; j < 10; j++) {
-            if(AREA[i][j] != 0)
-                Paint_Pixel_Block(i, j, AREA[i][j]);
-            else
-                Paint_Pixel_Block(i, j, 0x0000);
-        }
+  int i, j;
+  for (i = 0; i < 20; i++) {
+    for (j = 0; j < 10; j++) {
+      int id = grid_dim[i][j];
+
+      if (id == 0) {
+          Paint_Pixel_Block(i, j, 0x0000);
+      } else if (id >= 1 && id <= 10) {
+          // FIX: Ensure ID maps correctly to BlockColors index (0..9)
+          Paint_Pixel_Block(i, j, BlockColors[id - 1]);
+      } else {
+          Paint_Pixel_Block(i, j, 0x0000);
+      }
     }
-}
-
-void CheckFullLine(void){
-    int i, j, k;
-    int count = 0;
-
-    int trigger_half = 0;
-    int trigger_slow = 0;
-
-    for(i = 20 - 1; i >= 0; i--) {
-        int is_full = 1;
-        for(j = 0; j < 10; j++) {
-            if(AREA[i][j] == 0) {
-                is_full = 0;
-                break;
-            }
-        }
-        if(is_full) {
-            // Check for powerups inside the line
-            for(j=0; j<10; j++) {
-                if(AREA[i][j] == 0xFFFF) trigger_half = 1; // 0xFFFF
-                if(AREA[i][j] == 0xF7DE) trigger_slow = 1; // 0xF7DE
-            }
-
-            count++;
-            for(k = i; k > 0; k--) {
-                for(j = 0; j < 10; j++) {
-                    AREA[k][j] = AREA[k-1][j];
-                }
-            }
-            for(j = 0; j < 10; j++) {
-                AREA[0][j] = 0;
-            }
-            i++;
-        }
-    }
-
-    if (count > 0) {
-        int old_total = removed_lines;
-        removed_lines += count;
-
-        if(count >= 4) {
-            current_points += 200; // Bonus
-            Play_Sound_Effect(843, 10);
-        } else {
-            Play_Sound_Effect(1263, 5);
-        }
-
-        current_points += (100 * count);
-
-        Refresh_Grid();
-        Refresh_UI();
-
-        if(system_status == 2) return;
-
-        // Powerups every 5 lines
-        if((old_total / 5) < (removed_lines / 5)) {
-            SpawnPowerup();
-        }
-
-        // Malus every 10 lines
-        if((old_total / 10) < (removed_lines / 10)) {
-            Malus();
-            if(system_status == 2) return;
-        }
-
-        if(trigger_half) Activate_Half_Clear();
-        if(trigger_slow) Activate_Slow_Down();
-    }
+  }
 }
 
 void Activate_Half_Clear(void) {
     int i, j;
-    // Shift from 10 lines above
-    for(i = 20 - 1; i >= 10; i--) {
-         for(j=0; j<10; j++) {
-             AREA[i][j] = AREA[i-10][j];
-         }
+    int lines_to_clear = 10;
+    int points_accumulator = 0;
+
+    // Logic: 600 points per 4 lines (100*4 + 200 bonus)
+    int groups_of_4 = lines_to_clear / 4;
+    int remaining_lines = lines_to_clear % 4;
+    points_accumulator = groups_of_4 * 600 + remaining_lines * 100;
+    current_points += points_accumulator;
+
+    // Shift the bottom half down by 10 lines
+    for (i = 20 - 1; i >= 10; i--) {
+        for (j = 0; j < 10; j++) {
+            grid_dim[i][j] = grid_dim[i - 10][j];
+        }
     }
-    // Clear the top
-    for(i=0; i<10; i++) {
-        for(j=0; j<10; j++) AREA[i][j] = 0;
-    }
-    current_points += 500;
+    // Clear the top 10 lines
+    for (i = 0; i < 10; i++)
+        for (j = 0; j < 10; j++)
+            grid_dim[i][j] = 0;
+
+    // Refresh immediately to show changes
     Refresh_Grid();
+    Refresh_UI();
 }
 
-void Activate_Slow_Down(void) {
+void SlowDown(void) {
     slow_down_timer = 300;
 }
 
-void SpawnPowerup(void) {
+void Spawn_Powerup(void) {
     int count = 0;
     int i, j;
 
-    for(i=0; i<20; i++) {
-        for(j=0; j<10; j++) {
-            // Controlla AREA
-            if(AREA[i][j] != 0 && AREA[i][j] != 0xFFFF && AREA[i][j] != 0xF7DE) {
+    // Count valid normal blocks to replace (IDs 1-7)
+    // FIX: Do NOT use colors in comparisons, use IDs
+    for (i = 0; i < 20; i++) {
+        for (j = 0; j < 10; j++) {
+            if (grid_dim[i][j] >= 1 && grid_dim[i][j] <= 7) {
                 count++;
             }
         }
     }
-    if(count == 0) return;
+    if (count == 0) return;
 
     int idx = rand() % count;
     int current_idx = 0;
 
-    for(i=0; i<20; i++) {
-        for(j=0; j<10; j++) {
-            if(AREA[i][j] != 0 && AREA[i][j] != 0xFFFF && AREA[i][j] != 0xF7DE) {
-                if(current_idx == idx) {
-                    if(rand() % 2 == 0) AREA[i][j] = 0xFFFF;
-                    else AREA[i][j] = 0xF7DE;
+    for (i = 0; i < 20; i++) {
+        for (j = 0; j < 10; j++) {
+            // Find the nth normal block
+            if (grid_dim[i][j] >= 1 && grid_dim[i][j] <= 7) {
+                if (current_idx == idx) {
+                    if (rand() % 2 == 0)
+                        grid_dim[i][j] = 9; // Set ID 9 (0xFD20)
+                    else
+                        grid_dim[i][j] = 10; // Set ID 10 (0xF81F)
 
-                    Refresh_Grid();
+                    Refresh_Grid(); // Important to make it visible
                     return;
                 }
                 current_idx++;
@@ -2518,164 +2465,232 @@ void SpawnPowerup(void) {
     }
 }
 
-void Malus(void) {
-    int i, j;
-    // Check gameover
-    for(j=0; j<10; j++) {
-        if(AREA[0][j] != 0) {
-            Tetris_GameOver();
-            return;
+void Apply_Malus(void) {
+  int i, j;
+
+  // Shift up
+  for (i = 0; i < 20 - 1; i++) {
+    for (j = 0; j < 10; j++) {
+      grid_dim[i][j] = grid_dim[i + 1][j];
+    }
+  }
+
+  // Malus line at the bottom
+  for (j = 0; j < 10; j++) {
+    grid_dim[20 - 1][j] = 0;
+  }
+
+  for (j = 0; j < 10; j++) {
+    if (grid_dim[0][j] != 0) {
+      system_status = 2;
+
+      LCD_Clear(0x0000);
+      GUI_Text(120, 120, (uint8_t * ) "GAME OVER", 0xF800, 0x0000);
+      Refresh_UI();
+      Play_Sound_Effect(0, 0);
+      return;
+    }
+  }
+
+  int placed = 0;
+  while (placed < 7) {
+    int idx = rand() % 10;
+    if (grid_dim[20 - 1][idx] == 0) {
+      grid_dim[20 - 1][idx] = 3; // 0xF800 block for malus
+      placed++;
+    }
+  }
+
+  Refresh_Grid();
+}
+
+void Check_Lines(void) {
+    int i, j, k;
+    int count = 0;
+    int trigger_half = 0;
+    int trigger_slow = 0;
+
+    // Scan from bottom to top
+    for (i = 20 - 1; i >= 0; i--) {
+        int is_full = 1;
+        for (j = 0; j < 10; j++) {
+            if (grid_dim[i][j] == 0) {
+                is_full = 0;
+                break;
+            }
+        }
+
+        if (is_full) {
+            // Check for powerups inside the line using IDs
+            for (j = 0; j < 10; j++) {
+                if (grid_dim[i][j] == 9) trigger_half = 1;
+                if (grid_dim[i][j] == 10) trigger_slow = 1;
+            }
+
+            count++;
+
+            // Shift lines down
+            for (k = i; k > 0; k--) {
+                for (j = 0; j < 10; j++) {
+                    grid_dim[k][j] = grid_dim[k - 1][j];
+                }
+            }
+            // Clear the top line
+            for (j = 0; j < 10; j++) grid_dim[0][j] = 0;
+
+            i++; // recheck this index after shifting
         }
     }
-    // Shift up
-    for(i = 0; i < 20 - 1; i++) {
-        for(j = 0; j < 10; j++) {
-            AREA[i][j] = AREA[i+1][j];
+
+    if (count > 0) {
+        int old_total = removed_lines;
+        removed_lines += count;
+
+        if (count >= 4) {
+            current_points += 200;
+            Play_Sound_Effect(843, 10);
+        } else {
+            Play_Sound_Effect(1263, 5);
         }
-    }
-    // Clear bottom
-    for(j = 0; j < 10; j++) {
-        AREA[20 -1][j] = 0;
-    }
-    // Add random blocks
-    int placed = 0;
-    while(placed < 7) {
-        int idx = rand() % 10;
-        if(AREA[20 -1][idx] == 0) {
-            AREA[20 -1][idx] = 0xF800;
-            placed++;
+        current_points += (100 * count);
+
+        Refresh_Grid();
+        Refresh_UI();
+
+        if (system_status == 2) return;
+
+        // --- Spec 2: Powerups every 5 lines ---
+        // (Reverted to 5 as per specs, you had 2)
+        if ((old_total / 5) < (removed_lines / 5)) {
+            Spawn_Powerup();
+            // Refresh called inside Spawn_Powerup
         }
+
+        // --- Spec 3: Malus every 10 lines ---
+        if ((old_total / 10) < (removed_lines / 10)) {
+            Apply_Malus();
+            if (system_status == 2) return;
+        }
+
+        if (trigger_half) Activate_Half_Clear();
+        if (trigger_slow) SlowDown();
     }
-    Refresh_Grid();
 }
 
 int Validate_Pos(int check_x, int check_y, int check_rot) {
-    int r, c;
-    for(r = 0; r < 4; r++) {
-        for(c = 0; c < 4; c++) {
-            if(ShapeBlock[active_id][check_rot][r][c] == 1) {
-                int abs_x = check_x + c;
-                int abs_y = check_y + r;
+  int r, c;
+  for (r = 0; r < 4; r++) {
+    for (c = 0; c < 4; c++) {
+      if (ShapeBlock[active_id][check_rot][r][c] == 1) {
+        int abs_x = check_x + c;
+        int abs_y = check_y + r;
 
-                if (abs_x < 0 || abs_x >= 10) return 1;
-                if (abs_y >= 20) return 1;
-                // Collisione con AREA
-                if (abs_y >= 0 && AREA[abs_y][abs_x] != 0) return 1;
-            }
-        }
+        if (abs_x < 0 || abs_x >= 10)
+          return 1;
+
+        if (abs_y >= 20)
+          return 1;
+
+        if (abs_y >= 0 && grid_dim[abs_y][abs_x] != 0)
+          return 1;
+      }
     }
-    return 0;
+  }
+  return 0;
 }
-
 
 void Generate_Block(void) {
-    static int upcoming = -1;
+  static int upcoming = -1;
 
-    if(upcoming == -1)
-            upcoming = rand() % 7;
-
-    active_id = upcoming;
+  if (upcoming == -1)
     upcoming = rand() % 7;
-    active_rot = 0;
-    pos_x = 3;
-    pos_y = 0;
 
-    if (Validate_Pos(pos_x, pos_y, active_rot)) {
-        Tetris_GameOver();
-    } else {
-        Render_Shape(pos_x, pos_y, active_id, active_rot, BlockColors[active_id]);
-    }
-}
+  active_id = upcoming;
+  upcoming = rand() % 7;
+  active_rot = 0;
+  pos_x = 3;
+  pos_y = 0;
 
-void Tetris_GameOver(void){
- system_status = 2;
- // gameover_flag = 1; // Se necessario in IRQ_RIT, scommenta
- if(current_points > record_score)
-  record_score = current_points;
-
- LCD_Clear(0x0000);
- GUI_Text(120, 120, (uint8_t *)"GAME OVER", 0xF800, 0x0000);
- Refresh_UI();
- Play_Sound_Effect(0, 0);
+  if (Validate_Pos(pos_x, pos_y, active_rot)) {
+    system_status = 2;
+    if (current_points > record_score)
+      record_score = current_points;
+    Refresh_UI();
+    GUI_Text(140, 120, (uint8_t * ) "GAME OVER", 0xF800, 0x0000);
+    Play_Sound_Effect(0, 0);
+  } else {
+    Render_Shape(pos_x, pos_y, active_id, active_rot, BlockColors[active_id]);
+  }
 }
 
 void Secure_Piece(void) {
-    int r, c;
-    current_points += 10;
-    for(r = 0; r < 4; r++) {
-        for(c = 0; c < 4; c++) {
-            if(ShapeBlock[active_id][active_rot][r][c] == 1) {
-                if ((pos_y + r) < 20) {
-                    AREA[pos_y + r][pos_x + c] = TETROMINOES[active_id].color;
-                }
-            }
+  int r, c;
+  current_points += 10;
+  for (r = 0; r < 4; r++) {
+    for (c = 0; c < 4; c++) {
+      if (ShapeBlock[active_id][active_rot][r][c] == 1) {
+        if ((pos_y + r) < 20) {
+          // Stores IDs 1-7
+          grid_dim[pos_y + r][pos_x + c] = active_id + 1;
         }
+      }
     }
-    CheckFullLine();
-    Refresh_UI();
-    Generate_Block();
+  }
+
+  Check_Lines();
+  Refresh_UI();
+  Generate_Block();
 }
 
 void Piece_Shift(int dx, int dy, int drot) {
-    int nx = pos_x + dx;
-    int ny = pos_y + dy;
-    int nrot = (active_rot + drot) % 4;
+  int nx = pos_x + dx;
+  int ny = pos_y + dy;
+  int nrot = (active_rot + drot) % 4;
 
-    if (nrot < 0) nrot = 3;
+  if (nrot < 0)
+    nrot = 3;
 
-    Render_Shape(pos_x, pos_y, active_id, active_rot, 0x0000); // Clear
+  Render_Shape(pos_x, pos_y, active_id, active_rot, 0x0000); // Clear
 
-    if (Validate_Pos(nx, ny, nrot)) {
-        Render_Shape(pos_x, pos_y, active_id, active_rot, BlockColors[active_id]); // Restore
-        if (dy > 0)
-            Secure_Piece(); // Lock
-    } else {
-        pos_x = nx;
-        pos_y = ny;
-        active_rot = nrot;
-        Render_Shape(pos_x, pos_y, active_id, active_rot, BlockColors[active_id]); // Draw new
-        if(dx != 0) Play_Sound_Effect(2120, 1);
-    }
+  if (Validate_Pos(nx, ny, nrot)) {
+    Render_Shape(pos_x, pos_y, active_id, active_rot, BlockColors[active_id]); // Restore
+    if (dy > 0)
+      Secure_Piece();
+  } else {
+    pos_x = nx;
+    pos_y = ny;
+    active_rot = nrot;
+    Render_Shape(pos_x, pos_y, active_id, active_rot, BlockColors[active_id]);
+
+    if (dx != 0)
+      Play_Sound_Effect(2120, 1);
+  }
 }
 
 void Instant_Fall(void) {
-    Render_Shape(pos_x, pos_y, active_id, active_rot, 0x0000);
-    while(!Validate_Pos(pos_x, pos_y + 1, active_rot)) {
-        pos_y++;
-    }
-    Render_Shape(pos_x, pos_y, active_id, active_rot, BlockColors[active_id]);
-    Secure_Piece();
-    Play_Sound_Effect(1062, 2);
-}
+  Render_Shape(pos_x, pos_y, active_id, active_rot, 0x0000);
+  while (!Validate_Pos(pos_x, pos_y + 1, active_rot)) {
+    pos_y++;
+  }
+  Render_Shape(pos_x, pos_y, active_id, active_rot, BlockColors[active_id]);
+  Secure_Piece();
 
-// Wrapper per compatibilità
-void MoveLeft(void) { Piece_Shift(-1, 0, 0); }
-void MoveRight(void) { Piece_Shift(1, 0, 0); }
-void RotatePiece(void) { Piece_Shift(0, 0, 1); }
-void DropDown(void) { Instant_Fall(); }
-void MoveDown(void) { Piece_Shift(0, 1, 0); }
+  Play_Sound_Effect(1062, 2);
+}
 
 void Game_Setup(void) {
-    int i, j;
-    for(i = 0; i < 20; i++) for(j = 0; j < 10; j++) AREA[i][j] = 0;
+  int i, j;
+  for (i = 0; i < 20; i++)
+    for (j = 0; j < 10; j++) grid_dim[i][j] = 0;
+  current_points = 0;
+  removed_lines = 0;
 
-    current_points = 0;
-    removed_lines = 0;
-    lines_accumulator = 0;
-
-    LCD_Clear(0x0000);
-    LCD_DrawLine(4, 0, 4, 240, 0xFFFF);
-    LCD_DrawLine(125, 0, 125, 240, 0xFFFF);
-    GUI_Text(140, 20, (uint8_t *) "TOP", 0xFFFF, 0x0000);
-    GUI_Text(140, 80, (uint8_t *) "SCORE", 0xFFFF, 0x0000);
-    GUI_Text(140, 140, (uint8_t *) "LINES", 0xFFFF, 0x0000);
-    GUI_Text(140, 200, (uint8_t *) "Press KEY1", 0x07E0, 0x0000);
-    Refresh_UI();
-}
-
-void Tetris_Init(void) { Game_Setup(); }
-void Tetris_Start(void) {
-    Game_Setup();
-    Generate_Block();
-    system_status = 1;
+  LCD_Clear(0x0000);
+  LCD_DrawLine(4, 0, 4, 240, 0xFFFF);
+  LCD_DrawLine(125, 0, 125, 240, 0xFFFF);
+  GUI_Text(140, 20, (uint8_t * ) "TOP", 0xFFFF, 0x0000);
+  GUI_Text(140, 80, (uint8_t * ) "SCORE", 0xFFFF, 0x0000);
+  GUI_Text(140, 140, (uint8_t * ) "LINES", 0xFFFF, 0x0000);
+  GUI_Text(140, 200, (uint8_t * ) "Press KEY1", 0x07E0, 0x0000);
+  Refresh_UI();
 }

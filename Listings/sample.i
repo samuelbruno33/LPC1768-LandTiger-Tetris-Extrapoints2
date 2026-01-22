@@ -2269,7 +2269,7 @@ typedef struct
 } LPC_EMAC_TypeDef;
 # 4 "Source/sample.c" 2
 # 1 "Source\\GLCD/GLCD.h" 1
-# 90 "Source\\GLCD/GLCD.h"
+# 93 "Source\\GLCD/GLCD.h"
 void LCD_Initialization(void);
 void LCD_Clear(uint16_t Color);
 uint16_t LCD_GetPoint(uint16_t Xpos,uint16_t Ypos);

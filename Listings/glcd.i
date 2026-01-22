@@ -1785,7 +1785,7 @@ typedef struct
   volatile uint32_t Module_ID;
 } LPC_EMAC_TypeDef;
 # 27 "Source/GLCD\\GLCD.h" 2
-# 90 "Source/GLCD\\GLCD.h"
+# 93 "Source/GLCD\\GLCD.h"
 void LCD_Initialization(void);
 void LCD_Clear(uint16_t Color);
 uint16_t LCD_GetPoint(uint16_t Xpos,uint16_t Ypos);
