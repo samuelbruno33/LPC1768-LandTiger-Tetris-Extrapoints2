@@ -14,27 +14,26 @@ volatile int record_score = 0;
 volatile int removed_lines = 0;
 volatile int system_status = STATUS_END; // Default state
 
-// Variables for powerup
+// Variable for powerup
 volatile int slow_down_timer = 0; 
-int lines_accumulator = 0; // Tracks lines for spawning stuff
 
-const uint16_t BlockColors[10] = {Cyan, Blue, Red, Yellow, Green, Magenta, White, Grey, Orange, Pink}; 
+const uint16_t BlockColors[10] = {Cyan, Blue, Orange, Yellow, Green, Magenta, Red, Grey, White, Black};
 
 const uint8_t ShapeBlock[7][4][4][4] = {
-	// I Shape
-	{{{0,0,0,0}, {1,1,1,1}, {0,0,0,0}, {0,0,0,0}}, {{0,0,1,0}, {0,0,1,0}, {0,0,1,0}, {0,0,1,0}}, {{0,0,0,0}, {1,1,1,1}, {0,0,0,0}, {0,0,0,0}}, {{0,0,1,0}, {0,0,1,0}, {0,0,1,0}, {0,0,1,0}}},
-	// J Shape
-	{{{1,0,0,0}, {1,1,1,0}, {0,0,0,0}, {0,0,0,0}}, {{0,1,1,0}, {0,1,0,0}, {0,1,0,0}, {0,0,0,0}}, {{0,0,0,0}, {1,1,1,0}, {0,0,1,0}, {0,0,0,0}}, {{0,1,0,0}, {0,1,0,0}, {1,1,0,0}, {0,0,0,0}}},
-	// L Shape
-	{{{0,0,1,0}, {1,1,1,0}, {0,0,0,0}, {0,0,0,0}}, {{0,1,0,0}, {0,1,0,0}, {0,1,1,0}, {0,0,0,0}}, {{0,0,0,0}, {1,1,1,0}, {1,0,0,0}, {0,0,0,0}}, {{1,1,0,0}, {0,1,0,0}, {0,1,0,0}, {0,0,0,0}}},
-	// O Shape
-	{{{0,1,1,0}, {0,1,1,0}, {0,0,0,0}, {0,0,0,0}}, {{0,1,1,0}, {0,1,1,0}, {0,0,0,0}, {0,0,0,0}}, {{0,1,1,0}, {0,1,1,0}, {0,0,0,0}, {0,0,0,0}}, {{0,1,1,0}, {0,1,1,0}, {0,0,0,0}, {0,0,0,0}}},
-	// S Shape
-	{{{0,1,1,0}, {1,1,0,0}, {0,0,0,0}, {0,0,0,0}}, {{0,1,0,0}, {0,1,1,0}, {0,0,1,0}, {0,0,0,0}}, {{0,0,0,0}, {0,1,1,0}, {1,1,0,0}, {0,0,0,0}}, {{1,0,0,0}, {1,1,0,0}, {0,1,0,0}, {0,0,0,0}}},
-	// T Shape
-	{{{0,1,0,0}, {1,1,1,0}, {0,0,0,0}, {0,0,0,0}}, {{0,1,0,0}, {0,1,1,0}, {0,1,0,0}, {0,0,0,0}}, {{0,0,0,0}, {1,1,1,0}, {0,1,0,0}, {0,0,0,0}}, {{0,1,0,0}, {1,1,0,0}, {0,1,0,0}, {0,0,0,0}}},
-	// Z Shape
-	{{{1,1,0,0}, {0,1,1,0}, {0,0,0,0}, {0,0,0,0}}, {{0,0,1,0}, {0,1,1,0}, {0,1,0,0}, {0,0,0,0}}, {{0,0,0,0}, {1,1,0,0}, {0,1,1,0}, {0,0,0,0}}, {{0,1,0,0}, {1,1,0,0}, {1,0,0,0}, {0,0,0,0}}}
+    // I Shape
+    {{{0,0,0,0}, {1,1,1,1}, {0,0,0,0}, {0,0,0,0}}, {{0,0,1,0}, {0,0,1,0}, {0,0,1,0}, {0,0,1,0}}, {{0,0,0,0}, {1,1,1,1}, {0,0,0,0}, {0,0,0,0}}, {{0,0,1,0}, {0,0,1,0}, {0,0,1,0}, {0,0,1,0}}},
+    // J Shape
+    {{{1,0,0,0}, {1,1,1,0}, {0,0,0,0}, {0,0,0,0}}, {{0,1,1,0}, {0,1,0,0}, {0,1,0,0}, {0,0,0,0}}, {{0,0,0,0}, {1,1,1,0}, {0,0,1,0}, {0,0,0,0}}, {{0,1,0,0}, {0,1,0,0}, {1,1,0,0}, {0,0,0,0}}},
+    // L Shape
+    {{{0,0,1,0}, {1,1,1,0}, {0,0,0,0}, {0,0,0,0}}, {{0,1,0,0}, {0,1,0,0}, {0,1,1,0}, {0,0,0,0}}, {{0,0,0,0}, {1,1,1,0}, {1,0,0,0}, {0,0,0,0}}, {{1,1,0,0}, {0,1,0,0}, {0,1,0,0}, {0,0,0,0}}},
+    // O Shape
+    {{{0,1,1,0}, {0,1,1,0}, {0,0,0,0}, {0,0,0,0}}, {{0,1,1,0}, {0,1,1,0}, {0,0,0,0}, {0,0,0,0}}, {{0,1,1,0}, {0,1,1,0}, {0,0,0,0}, {0,0,0,0}}, {{0,1,1,0}, {0,1,1,0}, {0,0,0,0}, {0,0,0,0}}},
+    // S Shape
+    {{{0,1,1,0}, {1,1,0,0}, {0,0,0,0}, {0,0,0,0}}, {{0,1,0,0}, {0,1,1,0}, {0,0,1,0}, {0,0,0,0}}, {{0,0,0,0}, {0,1,1,0}, {1,1,0,0}, {0,0,0,0}}, {{1,0,0,0}, {1,1,0,0}, {0,1,0,0}, {0,0,0,0}}},
+    // T Shape
+    {{{0,1,0,0}, {1,1,1,0}, {0,0,0,0}, {0,0,0,0}}, {{0,1,0,0}, {0,1,1,0}, {0,1,0,0}, {0,0,0,0}}, {{0,0,0,0}, {1,1,1,0}, {0,1,0,0}, {0,0,0,0}}, {{0,1,0,0}, {1,1,0,0}, {0,1,0,0}, {0,0,0,0}}},
+    // Z Shape
+    {{{1,1,0,0}, {0,1,1,0}, {0,0,0,0}, {0,0,0,0}}, {{0,0,1,0}, {0,1,1,0}, {0,1,0,0}, {0,0,0,0}}, {{0,0,0,0}, {1,1,0,0}, {0,1,1,0}, {0,0,0,0}}, {{0,1,0,0}, {1,1,0,0}, {1,0,0,0}, {0,0,0,0}}}
 };
 
 extern void Play_Sound_Effect(int freq, int duration);
@@ -83,52 +82,47 @@ void Refresh_Grid(void) {
   int i, j;
   for (i = 0; i < GRID_H; i++) {
     for (j = 0; j < GRID_W; j++) {
-      /*if (grid_dim[i][j] != 0)
-        Paint_Pixel_Block(i, j, BlockColors[grid_dim[i][j] - 1]);
-      else
-        Paint_Pixel_Block(i, j, Black);*/
-			
-			int id = grid_dim[i][j];
 
-			if (id == 0) {
-					Paint_Pixel_Block(i, j, Black);
-			} else if (id >= 1 && id <= 9) {
-					Paint_Pixel_Block(i, j, BlockColors[id - 1]);
-			} else {
-					// Fail safe for memory corruption
-					Paint_Pixel_Block(i, j, Black);
-			}
+      int id = grid_dim[i][j];
+
+      if (id == 0) {
+        Paint_Pixel_Block(i, j, Black);
+      } else if (id >= 1 && id <= 9) {
+        Paint_Pixel_Block(i, j, BlockColors[id - 1]);
+      } else {
+        // Fail safe for memory corruption
+        Paint_Pixel_Block(i, j, Black);
+      }
     }
   }
 }
 
 void Activate_Half_Clear(void) {
-    int i, j;
-    int lines_to_clear = 10; // Bottom half
-    int points_accumulator = 0;
+  int i, j;
+  int lines_to_clear = 10; // Bottom half
+  int points_accumulator = 0;
 
-    // Points in groups of 4 lines
-    int groups_of_4 = lines_to_clear / 4;
-    int remaining_lines = lines_to_clear % 4;
-    points_accumulator = groups_of_4 * 600 + remaining_lines * 100;
-    current_points += points_accumulator;
+  // Points in groups of 4 lines
+  int groups_of_4 = lines_to_clear / 4;
+  int remaining_lines = lines_to_clear % 4;
+  points_accumulator = groups_of_4 * 600 + remaining_lines * 100;
+  current_points += points_accumulator;
 
-    // Shift the bottom half down by 10 lines
-    for (i = GRID_H - 1; i >= 10; i--) {
-        for (j = 0; j < GRID_W; j++) {
-            grid_dim[i][j] = grid_dim[i - 10][j];
-        }
+  // Shift the bottom half down by 10 lines
+  for (i = GRID_H - 1; i >= 10; i--) {
+    for (j = 0; j < GRID_W; j++) {
+      grid_dim[i][j] = grid_dim[i - 10][j];
     }
-    // Clear the top 10 lines
-    for (i = 0; i < 10; i++)
-        for (j = 0; j < GRID_W; j++)
-            grid_dim[i][j] = 0;
+  }
+  // Clear the top 10 lines
+  for (i = 0; i < 10; i++)
+    for (j = 0; j < GRID_W; j++)
+      grid_dim[i][j] = 0;
 
-    // Refresh immediately
-    Refresh_Grid();
-    Refresh_UI();
+  // Refresh immediately
+  Refresh_Grid();
+  Refresh_UI();
 }
-
 
 void Activate_Slow_Down(void) {
   // 15 seconds: 300 ticks * 50ms
@@ -136,21 +130,11 @@ void Activate_Slow_Down(void) {
 }
 
 void Spawn_Powerup(void) {
-  int i, j, k;
+  int i, j;
   int candidates = 0;
 
-  //for (i = 0; i < GRID_H; i++) {
-	for (i = GRID_H - 1; i >= GRID_H - 6; i--) {
+  for (i = 0; i < GRID_H; i++) {
     for (j = 0; j < GRID_W; j++) {
-			
-			int filled = 0;
-			for (k = 0; k < GRID_W; k++){
-				if (grid_dim[i][k] != 0) 
-						filled++;
-			}
-			if (filled < 7) 
-				continue;
-			
       if (grid_dim[i][j] >= 1 && grid_dim[i][j] <= 7) {
         candidates++;
       }
@@ -163,24 +147,14 @@ void Spawn_Powerup(void) {
   int target = rand() % candidates;
   int current = 0;
 
-  //for (i = 0; i < GRID_H; i++) {
-	for (i = GRID_H - 1; i >= GRID_H - 6; i--) {
+  for (i = 0; i < GRID_H; i++) {
     for (j = 0; j < GRID_W; j++) {
-			
-			int filled = 0;
-			for (k = 0; k < GRID_W; k++){
-				if (grid_dim[i][k] != 0) 
-						filled++;
-			}
-			if (filled < 7) 
-				continue;
-			
       if (grid_dim[i][j] >= 1 && grid_dim[i][j] <= 7) {
         if (current == target) {
-          if (rand() % 2 == 0) 
-						grid_dim[i][j] = ID_HALF_CLEAR;
-          else 
-						grid_dim[i][j] = ID_SLOW_DOWN;
+          if (rand() % 2 == 0)
+            grid_dim[i][j] = ID_HALF_CLEAR;
+          else
+            grid_dim[i][j] = ID_SLOW_DOWN;
           return;
         }
         current++;
@@ -220,7 +194,7 @@ void Apply_Malus(void) {
   while (placed < 7) {
     int idx = rand() % GRID_W;
     if (grid_dim[GRID_H - 1][idx] == 0) {
-      grid_dim[GRID_H - 1][idx] = 3; // Red block for malus
+      grid_dim[GRID_H - 1][idx] = 7; // Red block for malus
       placed++;
     }
   }
@@ -243,7 +217,8 @@ void Check_Lines(void) {
         break;
       }
     }
-    if (is_full) {
+    /* // TODO: Delete old code for powerups
+			if (is_full) {
       // Check for powerups inside the line
       for (j = 0; j < GRID_W; j++) {
         if (grid_dim[i][j] == ID_HALF_CLEAR)
@@ -262,7 +237,34 @@ void Check_Lines(void) {
         grid_dim[0][j] = 0;
       }
       i++;
-    }
+    }*/
+		
+		if (is_full) {
+			// Check for powerups inside the line
+			for (j = 0; j < GRID_W; j++) {
+				if (grid_dim[i][j] == ID_HALF_CLEAR)
+					trigger_half = 1;
+				if (grid_dim[i][j] == ID_SLOW_DOWN)
+					trigger_slow = 1;
+			}
+
+			if (trigger_half == 1)
+				Activate_Half_Clear();
+
+			if (trigger_slow == 1)
+				Activate_Slow_Down();
+
+			count++;
+			for (k = i; k > 0; k--) {
+				for (j = 0; j < GRID_W; j++) {
+					grid_dim[k][j] = grid_dim[k - 1][j];
+				}
+			}
+			for (j = 0; j < GRID_W; j++) {
+				grid_dim[0][j] = 0;
+			}
+			i++;
+		}
   }
 
   if (count > 0) {
@@ -287,7 +289,7 @@ void Check_Lines(void) {
     // Powerups every 5 lines
     if ((old_total / 5) < (removed_lines / 5)) {
       Spawn_Powerup();
-			Refresh_Grid();
+      Refresh_Grid();
     }
 
     // Malus every 10 lines
@@ -298,17 +300,18 @@ void Check_Lines(void) {
         return;
     }
 
-    if (trigger_half == 1){
-			Activate_Half_Clear();
-			Refresh_Grid();
-			Refresh_UI();
-		}
+    /* TODO: Delete old code for powerups
+			if (trigger_half == 1) {
+      Activate_Half_Clear();
+      Refresh_Grid();
+      Refresh_UI();
+    }
 
-    if (trigger_slow == 1){
-			Activate_Slow_Down();
-			Refresh_Grid();
-			Refresh_UI();
-		}
+    if (trigger_slow == 1) {
+      Activate_Slow_Down();
+      Refresh_Grid();
+      Refresh_UI();
+    }*/
   }
 }
 
@@ -418,8 +421,6 @@ void Game_Setup(void) {
     for (j = 0; j < GRID_W; j++) grid_dim[i][j] = 0;
   current_points = 0;
   removed_lines = 0;
-
-  lines_accumulator = 0;
 
   LCD_Clear(Black);
   LCD_DrawLine(4, 0, 4, 240, White);

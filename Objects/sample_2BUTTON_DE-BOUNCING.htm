@@ -3,9 +3,9 @@
 <title>Static Call Graph - [.\Objects\sample_2BUTTON_DE-BOUNCING.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\sample_2BUTTON_DE-BOUNCING.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6240002: Last Updated: Thu Jan 22 20:21:02 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6240002: Last Updated: Fri Jan 23 17:23:54 2026
 <BR><P>
-<H3>Maximum Stack Usage =        344 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
+<H3>Maximum Stack Usage =        352 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
 __rt_entry_main &rArr; main &rArr; Piece_Shift &rArr; Secure_Piece &rArr; Check_Lines &rArr; Apply_Malus &rArr; __2sprintf &rArr; _printf_char_common &rArr; __printf
 <P>
@@ -221,7 +221,7 @@ Global Symbols
 <P><STRONG><a name="[92]"></a>__rt_entry_postsh_1</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __rtentry2.o(.ARM.Collect$$rtentry$$00000009))
 
 <P><STRONG><a name="[3c]"></a>__rt_entry_main</STRONG> (Thumb, 0 bytes, Stack size unknown bytes, __rtentry2.o(.ARM.Collect$$rtentry$$0000000D))
-<BR><BR>[Stack]<UL><LI>Max Depth = 344 + Unknown Stack Size
+<BR><BR>[Stack]<UL><LI>Max Depth = 352 + Unknown Stack Size
 <LI>Call Chain = __rt_entry_main &rArr; main &rArr; Piece_Shift &rArr; Secure_Piece &rArr; Check_Lines &rArr; Apply_Malus &rArr; __2sprintf &rArr; _printf_char_common &rArr; __printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[3e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;exit
@@ -245,7 +245,8 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[5d]"></a>rand</STRONG> (Thumb, 48 bytes, Stack size 0 bytes, rand.o(.emb_text))
-<BR><BR>[Called By]<UL><LI><a href="#[5e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Apply_Malus
+<BR><BR>[Called By]<UL><LI><a href="#[60]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Check_Lines
+<LI><a href="#[5e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Apply_Malus
 <LI><a href="#[5c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Spawn_Powerup
 <LI><a href="#[51]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Generate_Block
 </UL>
@@ -443,7 +444,7 @@ Global Symbols
 <P><STRONG><a name="[99]"></a>__rt_heap_expand$2region</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, heapauxi.o(.text), UNUSED)
 
 <P><STRONG><a name="[3d]"></a>main</STRONG> (Thumb, 496 bytes, Stack size 8 bytes, sample.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 344 + Unknown Stack Size
+<BR><BR>[Stack]<UL><LI>Max Depth = 352 + Unknown Stack Size
 <LI>Call Chain = main &rArr; Piece_Shift &rArr; Secure_Piece &rArr; Check_Lines &rArr; Apply_Malus &rArr; __2sprintf &rArr; _printf_char_common &rArr; __printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[50]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;srand
@@ -486,7 +487,6 @@ Global Symbols
 </UL>
 <BR>[Called By]<UL><LI><a href="#[60]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Check_Lines
 <LI><a href="#[5e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Apply_Malus
-<LI><a href="#[5c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Spawn_Powerup
 <LI><a href="#[5b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Activate_Half_Clear
 </UL>
 
@@ -501,15 +501,10 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[60]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Check_Lines
 </UL>
 
-<P><STRONG><a name="[9a]"></a>SlowDown</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, tetris.o(.text), UNUSED)
+<P><STRONG><a name="[9a]"></a>Activate_Slow_Down</STRONG> (Thumb, 16 bytes, Stack size 0 bytes, tetris.o(.text), UNUSED)
 
-<P><STRONG><a name="[5c]"></a>Spawn_Powerup</STRONG> (Thumb, 156 bytes, Stack size 16 bytes, tetris.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 96<LI>Call Chain = Spawn_Powerup &rArr; Refresh_Grid &rArr; LCD_SetPoint
-</UL>
-<BR>[Calls]<UL><LI><a href="#[5d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rand
-<LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Refresh_Grid
-</UL>
-<BR>[Called By]<UL><LI><a href="#[60]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Check_Lines
+<P><STRONG><a name="[5c]"></a>Spawn_Powerup</STRONG> (Thumb, 148 bytes, Stack size 16 bytes, tetris.o(.text), UNUSED)
+<BR><BR>[Calls]<UL><LI><a href="#[5d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rand
 </UL>
 
 <P><STRONG><a name="[5e]"></a>Apply_Malus</STRONG> (Thumb, 310 bytes, Stack size 40 bytes, tetris.o(.text))
@@ -526,14 +521,14 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[60]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Check_Lines
 </UL>
 
-<P><STRONG><a name="[60]"></a>Check_Lines</STRONG> (Thumb, 464 bytes, Stack size 48 bytes, tetris.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 208 + Unknown Stack Size
+<P><STRONG><a name="[60]"></a>Check_Lines</STRONG> (Thumb, 576 bytes, Stack size 56 bytes, tetris.o(.text))
+<BR><BR>[Stack]<UL><LI>Max Depth = 216 + Unknown Stack Size
 <LI>Call Chain = Check_Lines &rArr; Apply_Malus &rArr; __2sprintf &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[59]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2sprintf
+<BR>[Calls]<UL><LI><a href="#[5d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;rand
+<LI><a href="#[59]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2sprintf
 <LI><a href="#[5f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Play_Sound_Effect
 <LI><a href="#[5e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Apply_Malus
-<LI><a href="#[5c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Spawn_Powerup
 <LI><a href="#[5b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Activate_Half_Clear
 <LI><a href="#[5a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Refresh_Grid
 <LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GUI_Text
@@ -558,7 +553,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[61]"></a>Secure_Piece</STRONG> (Thumb, 288 bytes, Stack size 48 bytes, tetris.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 256 + Unknown Stack Size
+<BR><BR>[Stack]<UL><LI>Max Depth = 264 + Unknown Stack Size
 <LI>Call Chain = Secure_Piece &rArr; Check_Lines &rArr; Apply_Malus &rArr; __2sprintf &rArr; _printf_char_common &rArr; __printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[59]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2sprintf
@@ -571,7 +566,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[53]"></a>Piece_Shift</STRONG> (Thumb, 916 bytes, Stack size 80 bytes, tetris.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 336 + Unknown Stack Size
+<BR><BR>[Stack]<UL><LI>Max Depth = 344 + Unknown Stack Size
 <LI>Call Chain = Piece_Shift &rArr; Secure_Piece &rArr; Check_Lines &rArr; Apply_Malus &rArr; __2sprintf &rArr; _printf_char_common &rArr; __printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[61]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Secure_Piece
@@ -582,7 +577,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[54]"></a>Instant_Fall</STRONG> (Thumb, 598 bytes, Stack size 64 bytes, tetris.o(.text))
-<BR><BR>[Stack]<UL><LI>Max Depth = 320 + Unknown Stack Size
+<BR><BR>[Stack]<UL><LI>Max Depth = 328 + Unknown Stack Size
 <LI>Call Chain = Instant_Fall &rArr; Secure_Piece &rArr; Check_Lines &rArr; Apply_Malus &rArr; __2sprintf &rArr; _printf_char_common &rArr; __printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[61]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Secure_Piece
