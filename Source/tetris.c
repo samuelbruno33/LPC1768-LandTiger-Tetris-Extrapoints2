@@ -119,7 +119,6 @@ void Activate_Half_Clear(void) {
     for (j = 0; j < GRID_W; j++)
       grid_dim[i][j] = 0;
 
-  // Refresh immediately
   Refresh_Grid();
   Refresh_UI();
 }
@@ -429,5 +428,6 @@ void Game_Setup(void) {
   GUI_Text(140, 80, (uint8_t * ) "SCORE", White, Black);
   GUI_Text(140, 140, (uint8_t * ) "LINES", White, Black);
   GUI_Text(140, 200, (uint8_t * ) "Press KEY1", Green, Black);
+	
   Refresh_UI();
 }
